@@ -534,11 +534,21 @@ function showTextResult(userAnswer, q) {
 function judgeLocally(userAnswer, q) {
     /**
      * Normalises a string for comparison:
-     * lowercase, strip punctuation (keep / - _ . :), collapse whitespace
+     * lowercase, strip punctuation (but KEEP code symbols that can legitimately
+     * be a whole answer, e.g. "=>", "?.", "&&", "::", "**", "++", "@"),
+     * collapse whitespace.
+     *
+     * BUGFIX: the previous version only kept / - _ . : and stripped every
+     * other symbol (=, >, <, *, &, +, ?, %, @, !, (), {}, [], ;, ,). Several
+     * "complete the code" answers in questions.json are made ENTIRELY of
+     * those symbols (e.g. answer "=>"). After stripping, the normalised
+     * answer became an empty string, so the "complete" branch below produced
+     * zero alternatives to match against and the question was marked wrong
+     * even when the player typed the exact correct answer.
      */
     function norm(s) {
         return s.toLowerCase()
-                .replace(/[^a-z0-9\s\/\-_.:]/g, ' ')
+                .replace(/[^a-z0-9\s\/\-_.:=<>*&+?%@!(){}\[\];,]/g, ' ')
                 .replace(/\s+/g, ' ')
                 .trim();
     }
@@ -551,6 +561,15 @@ function judgeLocally(userAnswer, q) {
         // Some answers have multiple valid forms separated by /
         // e.g. "async / await" means both words must be present, checked separately
         const alternatives = sa.split('/').map(s => s.trim()).filter(Boolean);
+
+        // Safety net: if normalisation ever strips an answer down to nothing
+        // (so there are no alternatives to check), fall back to a direct
+        // case-insensitive, whitespace-trimmed comparison instead of always
+        // failing the player.
+        if (alternatives.length === 0) {
+            return userAnswer.toLowerCase().trim().includes(q.answer.toLowerCase().trim());
+        }
+
         return alternatives.some(alt => ua.includes(alt));
     }
 
