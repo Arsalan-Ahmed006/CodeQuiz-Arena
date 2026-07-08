@@ -1,6 +1,6 @@
-# 🎮 Quiz Game — Complete
+# 🎮 The Dark Quiz
 
-A fast-paced, multi-language coding quiz game that tests you across **JavaScript, Python, C++, Java, C#, and HTML/CSS** — with a ticking clock, multiple question formats, and zero mercy for tab-switchers.
+A timed, multi-language coding quiz that turns debugging into a sport. Test yourself across **JavaScript, Python, C++, Java, C#, and HTML/CSS** — with a ticking clock, multiple question formats, and zero mercy for tab-switchers.
 
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
 ![Vanilla JS](https://img.shields.io/badge/built%20with-Vanilla%20JS-yellow.svg)
@@ -29,7 +29,7 @@ A fast-paced, multi-language coding quiz game that tests you across **JavaScript
 
 ## 🧩 Overview
 
-Quiz Game is a browser-based coding trivia game built to sharpen real coding instincts — not just memorized trivia. Instead of plain multiple-choice questions, it throws real (broken) code at you and asks you to spot the bug, complete the missing piece, or reason through a scenario, all against the clock.
+The Dark Quiz is a browser-based coding trivia game built to sharpen real coding instincts — not just memorized trivia. Instead of plain multiple-choice questions, it throws real (broken) code at you and asks you to spot the bug, complete the missing piece, or reason through a scenario, all against the clock.
 
 No sign-ups, no backend, no AI grading — just you, the code, and a timer.
 
@@ -132,7 +132,7 @@ No frameworks, no build step — just open and play.
 ## 📂 Project Structure
 
 ```
-Quiz-Game-Complete/
+dark-quiz/
 ├── Scripts/              # Core game logic (game.js)
 ├── data/                 # Question bank (questions.json)
 ├── Styles/                # CSS styling
@@ -151,8 +151,8 @@ Quiz-Game-Complete/
 
 1. **Clone the repository**
    ```bash
-   git clone <repo-url>
-   cd Quiz-Game-Complete
+   git clone https://github.com/<your-username>/dark-quiz.git
+   cd dark-quiz
    ```
 
 2. **Run it**
