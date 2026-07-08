@@ -1,0 +1,270 @@
+/* ============================================================
+   levels.css — Level-select grid, language-select grid,
+                back button, and reset-progress button
+   Responsive: mobile (≤480px), tablet (≤768px), desktop
+   ============================================================ */
+
+/* ── Back button (top-left, below navbar) ───────────────────── */
+.back-btn {
+    position: fixed;
+    top: 70px;
+    left: 12px;
+    color: yellowgreen;
+    font-size: clamp(12px, 3vw, 16px);
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 100;
+    padding: 5px 10px;
+    border: 1px solid yellowgreen;
+    border-radius: 6px;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+.back-btn:hover { background: rgba(154,205,50,0.15); }
+
+/* ── Reset progress button (top-right, below navbar) ────────── */
+.reset-btn {
+    position: fixed;
+    top: 70px;
+    right: 12px;
+    background: rgba(248,113,113,0.12);
+    border: 1px solid rgba(248,113,113,0.4);
+    border-radius: 8px;
+    color: #f87171;
+    font-size: clamp(11px, 2.5vw, 13px);
+    font-weight: 700;
+    padding: 5px 10px;
+    cursor: pointer;
+    z-index: 100;
+    transition: background 0.2s;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+.reset-btn:hover { background: rgba(248,113,113,0.22); }
+
+/* ── Page entrance animation trigger (keyframe lives in style.css) ── */
+/* .page-enter is added by JS after content is built; initial state    */
+/* keeps the wrapper invisible until the class is applied.             */
+.level-select-wrapper,
+.lang-wrapper {
+    opacity: 0;
+    transform: translateY(40px);
+}
+.level-select-wrapper.page-enter,
+.lang-wrapper.page-enter {
+    animation: page-reveal 0.8s ease-out 0.3s forwards;
+}
+
+/* ── Level select wrapper ───────────────────────────────────── */
+.level-select-wrapper {
+    display: flex;
+    justify-content: center;
+    /* Top padding accounts for navbar (60px) + back btn row (40px) */
+    padding: 116px 16px 40px;
+    min-height: 100vh;
+}
+
+/* ── Level card grid ────────────────────────────────────────── */
+.level-grid {
+    display: grid;
+    /* Fills available columns, each at least 130px wide */
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 900px;
+    align-content: start;
+}
+
+/* ── Individual level card ──────────────────────────────────── */
+.level-card {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(154,205,50,0.25);
+    border-radius: 14px;
+    padding: 24px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: white;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+    /* Minimum touch target size recommended by mobile guidelines */
+    min-height: 90px;
+}
+
+.level-card.unlocked {
+    border-color: rgba(154,205,50,0.6);
+    box-shadow: 0 0 18px rgba(154,205,50,0.12);
+}
+.level-card.unlocked:hover {
+    transform: translateY(-4px);
+    border-color: yellowgreen;
+    box-shadow: 0 0 30px rgba(154,205,50,0.3);
+}
+
+/* Locked cards: glassy black overlay on top */
+.level-card.locked {
+    background: rgba(0,0,0,0.75);
+    border-color: rgba(255,255,255,0.08);
+    cursor: not-allowed;
+}
+.level-card.locked::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(2px);
+    border-radius: 14px;
+}
+
+.level-num {
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: 800;
+    color: yellowgreen;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+.level-sub {
+    font-size: clamp(10px, 2.5vw, 12px);
+    color: rgba(255,255,255,0.5);
+    margin-top: 6px;
+    position: relative;
+    z-index: 1;
+}
+.lock-icon {
+    font-size: clamp(20px, 5vw, 26px);
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+/* Shake animation when tapping a locked card */
+.shake {
+    animation: shake-animation 0.2s ease-in-out 0s 2;
+}
+@keyframes shake-animation {
+    0%   { transform: translateX(0); }
+    25%  { transform: translateX(6px); }
+    50%  { transform: translateX(-6px); }
+    75%  { transform: translateX(6px); }
+    100% { transform: translateX(0); }
+}
+
+/* ── Language select wrapper ────────────────────────────────── */
+.lang-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 110px 16px 40px;
+    min-height: 100vh;
+}
+
+.lang-title {
+    color: yellowgreen;
+    font-size: clamp(20px, 6vw, 32px);
+    font-weight: 900;
+    text-shadow: 0 0 30px rgba(154,205,50,0.5);
+    margin-bottom: 8px;
+    text-align: center;
+}
+.lang-subtitle {
+    color: rgba(255,255,255,0.45);
+    font-size: clamp(12px, 3vw, 15px);
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+/* ── Language card grid ─────────────────────────────────────── */
+.lang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 700px;
+}
+
+/* ── Individual language card ───────────────────────────────── */
+.lang-card {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(154,205,50,0.3);
+    border-radius: 16px;
+    padding: 28px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: white;
+    user-select: none;
+    min-height: 110px;
+}
+.lang-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: yellowgreen;
+    box-shadow: 0 0 30px rgba(154,205,50,0.3);
+}
+/* Active/tap state for mobile — gives pressed feedback */
+.lang-card:active {
+    transform: scale(0.97);
+}
+
+.lang-icon {
+    font-size: clamp(32px, 8vw, 44px);
+    margin-bottom: 10px;
+    display: block;
+}
+.lang-name {
+    font-size: clamp(14px, 3.5vw, 18px);
+    font-weight: 700;
+    color: yellowgreen;
+    letter-spacing: 1px;
+}
+
+/* ── Mobile adjustments (≤480px) ───────────────────────────── */
+@media (max-width: 480px) {
+    .level-grid {
+        /* Two columns on phones */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .lang-grid {
+        /* Two columns on phones */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .level-card  { padding: 20px 8px; }
+    .lang-card   { padding: 20px 8px; }
+    .lang-icon   { font-size: 28px; }
+}
+
+/* ── Very small screens (≤360px) ────────────────────────────── */
+@media (max-width: 360px) {
+    .level-select-wrapper { padding: 116px 10px 30px; }
+    .lang-wrapper         { padding: 110px 10px 30px; }
+    /* Three columns collapse to two already via auto-fill — just tighten gap */
+    .level-grid { gap: 8px; }
+    .lang-grid  { gap: 8px; }
+}
+
+/* ── Landscape phone (level-select & language-select) ────────── */
+/*
+   On a rotated phone the top padding is too tall — cards are pushed far
+   down. Reduce top padding so cards are visible without scrolling.
+*/
+@media (max-height: 500px) and (orientation: landscape) {
+    .level-select-wrapper { padding: 80px 16px 20px; }
+    .lang-wrapper         { padding: 74px 16px 20px; }
+    .lang-title           { font-size: clamp(16px, 4vw, 22px); margin-bottom: 4px; }
+    .lang-subtitle        { margin-bottom: 12px; }
+    /* Smaller cards so more fit on screen without scrolling */
+    .level-card  { padding: 14px 8px; min-height: 70px; }
+    .lang-card   { padding: 14px 8px; min-height: 80px; }
+    .lang-icon   { font-size: clamp(22px, 5vw, 30px); margin-bottom: 6px; }
+    .back-btn    { top: 44px; }
+    .reset-btn   { top: 44px; }
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark-Quiz</title>
+
+    <!--
+        STYLESHEETS LOADED ON THIS PAGE:
+        - style.css      → global resets, navbar, sidebar, shared utility classes
+        - disclaimer.css → styles for the disclaimer overlay box
+        - home.css       → styles for the home page title and buttons
+        - animation.css  → the green scanning-line animation (ONLY on this page and disclaimer)
+    -->
+    <link rel="stylesheet" href="Styles/style.css">
+    <link rel="stylesheet" href="Styles/disclaimer.css">
+    <link rel="stylesheet" href="Styles/home.css">
+    <link rel="stylesheet" href="Styles/animation.css">
+</head>
+<body>
+
+    <!--
+        DARK OVERLAY
+        A semi-transparent black backdrop that appears behind the sidebar
+        when it slides open. Clicking it closes the sidebar.
+        Controlled by menu-toggle.js
+    -->
+    <div class="overlay" id="back-overlay"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         TOP NAVIGATION BAR
+         Fixed bar at the top of every page.
+         Contains the page title and the music mute toggle.
+    ════════════════════════════════════════════════════════════ -->
+    <div class="horizontal-bar">
+        <p>OPEN THE DOOR</p>
+        <img src="images/music.png" alt="Music toggle" class="music">
+        <p class="mute">Mute the Sound</p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         HAMBURGER MENU BUTTON (outside the sidebar)
+         Clicking this icon slides the sidebar panel into view.
+         There is also a second identical icon INSIDE the sidebar
+         so the player can close it from the inside.
+    ════════════════════════════════════════════════════════════ -->
+    <div class="toggle" id="menu-toggle">
+        <img src="images/Hamburger-Menue.png" alt="Open menu" class="image-ham">
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SLIDING SIDEBAR PANEL
+         Slides in from the left when the hamburger is clicked.
+         Contains the logo, a LEVELS heading, and the level list
+         which is injected dynamically by sidebar-levels.js.
+    ════════════════════════════════════════════════════════════ -->
+    <div class="side-bar-container" id="levels-head">
+
+        <!-- Sidebar header: inner close button + logo + heading -->
+        <div class="levels">
+            <div class="toggle" id="menu-toggle-inner">
+                <img src="images/Hamburger-Menue.png" alt="Close menu" class="image-ham">
+            </div>
+            <img src="images/logo.jpg" alt="Dark Quiz Logo">
+            <div class="heading">LEVELS</div>
+        </div>
+
+        <!-- Level list container — filled by sidebar-levels.js at runtime -->
+        <div class="level-container" id="sidebar-levels">
+            <!-- HOME always appears first, then levels 1-10 are added by JS -->
+            <div class="steps" data-target="home">HOME</div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         DISCLAIMER / INTRO OVERLAY
+         Shown on top of everything when the page first loads.
+         Blocks interaction until the player clicks "Play Game".
+         disclaimer.js handles the shake effect, tooltip, and fade-out.
+    ════════════════════════════════════════════════════════════ -->
+    <div class="disclaimer-container" id="disc">
+        <div class="disclaimer">
+
+            <p class="discl">SYSTEM ADVISORY: ROOM LOCK PROTOCOL</p>
+
+            <!-- Story flavour text — sets the game's atmosphere -->
+            <p class="para">
+                Welcome, Operative. You are currently contained within a high-security testing chamber.
+                Your objective is to navigate the floor and locate the exit.
+                Be advised: The exit doors are protected by an active encryption firewall. Physical
+                contact with any door-unit will trigger an Immediate Verification Protocol.
+                You must provide the correct clearance to unlock the path and proceed.
+            </p>
+
+            <p class="rules">The Rules &amp; Mechanics</p>
+            <ul>
+                <li class="list"><span>THE GATEKEEPER: </span>Touching a door halts all movement and initiates a Terminal Quiz.</li>
+                <li class="list"><span>THE ESCALATION: </span>Successfully bypassing a door increases your movement velocity.</li>
+                <li class="list"><span>THE PENALTY: </span>Providing an incorrect clearance code costs one life. Losing all lives ends the session.</li>
+                <li class="list"><span>THE GOAL: </span>Answer 3 out of 5 questions correctly to clear each level and unlock the next.</li>
+            </ul>
+
+            <div class="btn-container">
+                <!-- Clicking this button starts the game (handled by disclaimer.js) -->
+                <button class="btn" id="start">Play Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!--
+        CLICK TOOLTIP
+        Appears near the cursor when the player clicks before pressing "Play Game".
+        Positioned by disclaimer.js using mouse coordinates.
+    -->
+    <div id="text">Click on Play-Game Button</div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         HOME PAGE CONTENT
+         Hidden behind the disclaimer on load.
+         Revealed with a scroll animation when "Play Game" is clicked.
+    ════════════════════════════════════════════════════════════ -->
+    <div class="home-container">
+        <div id="home" class="home-page">
+            <div class="to"       id="welcome">WELCOME TO</div>
+            <div class="the-dark" id="quiz">THE DARK QUIZ</div>
+
+            <!-- Navigation buttons: HOME reloads this page, LEVELS goes to the level grid -->
+            <div class="btn-container" style="display:flex; gap:20px;">
+                <div class="level-btn" onclick="location.href='index.html'">HOME</div>
+                <div class="level-btn" onclick="location.href='pages/level-select.html'">LEVELS</div>
+            </div>
+        </div>
+    </div>
+
+    <!--
+        SCRIPTS (type="module" means they use ES6 import/export)
+        - menu-toggle.js    → opens/closes the sidebar
+        - disclaimer.js     → handles the intro overlay and Play Game button
+        - sidebar-levels.js → injects the level list into the sidebar
+    -->
+    <script type="module" src="Scripts/menu-toggle.js"></script>
+    <script type="module" src="Scripts/disclaimer.js"></script>
+    <script type="module" src="Scripts/sidebar-levels.js"></script>
+
+</body>
+</html>

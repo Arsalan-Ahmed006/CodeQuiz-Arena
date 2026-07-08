@@ -1,0 +1,213 @@
+/* ============================================================
+   style.css — Global styles shared across ALL pages
+   Covers: body, navbar, hamburger, sidebar, overlay
+   Responsive: mobile (≤480px), tablet (≤768px), desktop
+   ============================================================ */
+
+/* ── Reset & Base ───────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;   /* padding/border included in width — no overflow surprises */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: rgb(32, 24, 24);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    /* Prevent horizontal scroll on mobile */
+    overflow-x: hidden;
+}
+
+/* ── Dark backdrop overlay (behind sidebar) ─────────────────── */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+.overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ── Hamburger icon button ──────────────────────────────────── */
+.toggle {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 999;
+}
+.image-ham {
+    height: 28px;
+    width: 28px;
+    cursor: pointer;
+}
+
+/* ── Top navigation bar ─────────────────────────────────────── */
+.horizontal-bar {
+    width: 100%;
+    height: 60px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgb(21, 16, 16);
+    border-bottom: 0.1px solid rgb(32, 78, 20);
+    box-shadow: 0 4px 12px #121111;
+    color: yellowgreen;
+    font-weight: bold;
+    text-align: center;
+    /* Scale font down on small screens so it doesn't overflow */
+    font-size: clamp(14px, 4vw, 28px);
+    z-index: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 120px;   /* leave room for hamburger (left) and music icon (right) */
+}
+
+.horizontal-bar p {
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Music icon — fixed to top-right of navbar */
+.music {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 32px;
+    width: 32px;
+    cursor: pointer;
+    border-radius: 0;   /* override global img border-radius */
+}
+
+/* Mute tooltip — appears on hover next to music icon */
+.mute {
+    opacity: 0;
+    visibility: hidden;
+    font-size: 13px;
+    font-weight: 400;
+    background-color: rgb(35, 38, 40);
+    border-radius: 4px;
+    font-family: cursive;
+    padding: 5px 8px;
+    width: max-content;
+    position: absolute;
+    top: 50%;
+    right: 54px;
+    transform: translateY(-50%);
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 700;
+}
+.music:hover + .mute {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ── Sidebar panel ──────────────────────────────────────────── */
+.side-bar-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    background-color: black;
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-right: 0.1px solid rgb(32, 78, 20);
+    height: 100vh;
+    /* Full-width on mobile, fixed 280px on desktop */
+    width: min(280px, 85vw);
+    box-shadow: 4px 0 12px #171616;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0.2, 0, 0.1);
+    z-index: 1000;
+    overflow-y: auto;
+}
+.side-bar-container::-webkit-scrollbar { display: none; }
+
+#levels-head.active {
+    transform: translateX(0%);
+}
+
+/* Sidebar header row: inner close button + logo + heading */
+.levels {
+    padding: 12px 10px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(32, 78, 20, 0.5);
+}
+
+/* Level list items */
+.level-container {
+    display: flex;
+    flex-direction: column;
+    color: white;
+    padding-top: 8px;
+}
+.steps {
+    background-color: #121111;
+    padding: 16px 20px;
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.steps:hover {
+    background-color: #282525;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.steps:active {
+    background-color: #000;
+}
+
+/* Sidebar logo */
+.levels img {
+    height: 44px;
+    width: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Sidebar heading */
+.heading {
+    color: rgb(205, 84, 50);
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: bolder;
+    flex: 1;
+    text-align: center;
+}
+
+/* Global image default — overridden per-component as needed */
+img {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+}
+
+/* ── Page entrance animation (shared across all pages) ──────── */
+/* Keyframe moved here from home.css so every page can use it.  */
+/* Applied by adding .page-enter to the primary content wrapper  */
+/* after DOM content is ready (or after bfcache restore).        */
+@keyframes page-reveal {
+    0%   { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Mobile tweaks (≤480px) ─────────────────────────────────── */
+@media (max-width: 480px) {
+    .horizontal-bar {
+        padding: 0 90px;   /* tighter padding on small screens */
+    }
+    .mute {
+        display: none;     /* tooltip hidden on mobile — not enough room */
+    }
+}

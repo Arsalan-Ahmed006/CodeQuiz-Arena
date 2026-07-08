@@ -1,0 +1,146 @@
+.disclaimer-container{
+    
+    display: flex ;
+    justify-content: center;
+    margin-top: 150px;
+    animation: fade-in 1.3s ease-in-out ;
+}
+.disclaimer{
+    background-color: #000000;
+    height: 500px;
+    width: 700px;
+    border: yellowgreen 0.5px solid;
+    box-shadow: 20px 20px 10px 10px #0d0d0d  ;
+    border-radius: 20px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+.discl, .rules{
+    color: yellowgreen;
+    font-size: 26px;
+    font-weight: bolder;
+    text-align: center;
+
+}
+.para, .list{
+    text-align: justify;
+    color: white;
+    font-size:17px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+span{
+    font-size: 20px;
+    font-weight: bold;
+    color: yellowgreen;
+}
+
+.list{
+    /* list-style:none is already set; zero out browser default ul indentation */
+    /* so items align flush with .para at all screen widths from 320px up.     */
+    padding-left: 0;
+    margin-left: 0;
+    text-decoration: none;
+    list-style: none;
+}
+.btn-container{
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+}
+.btn{
+    background-color: rgb(28, 68, 28);
+    border: none;
+    color: yellowgreen;
+    padding: 20px;
+    font-size: 20px;
+    border-radius: 10px;
+
+}
+.btn:hover{
+    cursor: pointer;
+}
+
+
+#disc {
+    transition: opacity 0.5s ease;
+}
+
+@keyframes fade-in {
+    0%{  opacity: 0; }
+    50%{ opacity: 0.6; }
+    100%{ opacity: 1; }
+    
+}
+
+
+.shake {
+    animation: shake-animation 0.2s ease-in-out 0s 2;
+}
+
+@keyframes shake-animation {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(5px); }
+    50% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+#text {
+    position: absolute;
+    display: none;
+    z-index: 10000;
+    pointer-events: none;
+    color: white;
+    background-color: rgb(75, 77, 77);
+    padding: 8px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    font-family: Arial, sans-serif;
+}
+
+.fade-out {
+    animation: fade-out-anim 2s ease-in-out forwards;  
+}
+
+@keyframes fade-out-anim {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+
+/* ============================================================
+   RESPONSIVE ADDITIONS — appended, no existing rules changed
+   ============================================================ */
+
+/* Make the disclaimer box fluid instead of fixed 700×500px */
+.disclaimer {
+    width: min(700px, 94vw);   /* never wider than 94% of the screen */
+    height: auto;              /* grow with content instead of clipping */
+    max-height: 90vh;          /* still fits on short landscape screens */
+    overflow-y: auto;          /* scroll if content is taller than viewport */
+    box-sizing: border-box;
+}
+
+/* On phones, push the box down less (150px margin is too much on small screens) */
+@media (max-width: 600px) {
+    .disclaimer-container {
+        margin-top: 70px;
+        align-items: flex-start;
+        padding: 0 10px;
+    }
+    .discl, .rules {
+        font-size: clamp(16px, 5vw, 22px);
+    }
+    .para, .list {
+        font-size: clamp(13px, 3.5vw, 16px);
+    }
+    span {
+        font-size: clamp(14px, 4vw, 18px);
+    }
+    .btn {
+        font-size: clamp(15px, 4vw, 20px);
+        padding: 14px 20px;
+    }
+}

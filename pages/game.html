@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark-Quiz | Game</title>
+
+    <!--
+        STYLESHEETS:
+        - style.css  → global navbar styles
+        - game.css   → arena, player box, door line, HUD, question modal,
+                       timer ring, result banners, score display, end screens
+        NOTE: animation.css intentionally excluded — scanning line only on home page.
+    -->
+    <link rel="stylesheet" href="../Styles/style.css">
+    <link rel="stylesheet" href="../Styles/game.css">
+    <style>
+        /* ── HUD entrance animation — scoped to game page only ── */
+        /* Only the HUD reveals; the live arena is unaffected.     */
+        .game-hud {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .game-hud.page-enter {
+            animation: page-reveal 0.8s ease-out 0.3s forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         TOP NAVIGATION BAR
+         Shows current level and language.
+         Also contains the music mute toggle.
+    ════════════════════════════════════════════════════════════ -->
+    <div class="horizontal-bar" id="game-navbar">
+        <p id="nav-title">
+            LEVEL <span id="nav-level">1</span>
+            — <span id="nav-lang">Python</span>
+        </p>
+        <img src="../images/music.png" alt="Music toggle" class="music" id="music-icon">
+        <p class="mute" id="mute-label">Mute the Sound</p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         HUD (Heads-Up Display)
+         Shows level, language, question progress, and lives.
+         All span values are updated in real-time by game.js.
+    ════════════════════════════════════════════════════════════ -->
+    <div class="game-hud">
+        <div class="hud-item">LVL <span id="hud-level">1</span></div>
+        <div class="hud-item" id="hud-lang-wrap">LANG: <span id="hud-lang">—</span></div>
+        <!-- Q shows how many questions attempted out of 5 -->
+        <div class="hud-item">Q: <span id="hud-progress">0/5</span></div>
+        <!-- Hearts: filled ❤️ for remaining lives, dark 🖤 for lost lives -->
+        <div class="hud-item">LIVES: <span id="hud-lives">❤️❤️❤️❤️❤️</span></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         GAME ARENA
+         The play area where the player moves the box.
+         Contains three child elements:
+           1. The glowing door line (centre)
+           2. The player box (moves left/right)
+           3. The hint text (bottom of screen)
+    ════════════════════════════════════════════════════════════ -->
+    <div class="game-arena" id="game-arena">
+
+        <!--
+            DOOR LINE
+            A vertical glowing line in the exact centre of the arena.
+            When the player box touches this, a question is triggered.
+            Positioned by positionLine() in game.js.
+        -->
+        <div class="center-line" id="center-line">
+            <div class="door-label">DOOR</div>
+        </div>
+
+        <!--
+            PLAYER BOX
+            The small green square the player controls.
+            Moved horizontally by game.js via player.style.left.
+            Starts at the left side of the arena.
+        -->
+        <div class="player-box" id="player-box">
+            <div class="player-inner"></div>
+        </div>
+
+        <!--
+            ARENA HINT
+            Shown at the bottom of the arena.
+            Displays movement instructions at start, and feedback
+            messages after each question result.
+        -->
+        <div class="arena-hint" id="arena-hint">
+            Press <kbd>←</kbd> <kbd>→</kbd> or tap to move.<br>
+            Reach the <span class="hl">DOOR</span> to unlock a question!
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         QUESTION MODAL
+         The full-screen overlay that appears when the player hits the door.
+         Stays hidden (opacity 0, pointer-events none) until game.js adds
+         the "active" class, which fades it in.
+    ════════════════════════════════════════════════════════════ -->
+    <div class="question-overlay" id="question-overlay">
+        <div class="question-modal" id="question-modal">
+
+            <!-- Header row: question type badge on the left, timer ring on the right -->
+            <div class="q-header">
+
+                <!--
+                    TYPE BADGE
+                    Shows the question category: MCQ / COMPLETE CODE /
+                    FIND THE ERROR / SCENARIO.
+                    Background colour changes per type (green/yellow/red/purple).
+                -->
+                <div class="q-type-badge" id="q-type-badge">MCQ</div>
+
+                <!--
+                    CIRCULAR COUNTDOWN TIMER
+                    Built with an SVG circle whose stroke-dashoffset shrinks every second.
+                    The ring colour shifts green → yellow → red as time runs low.
+                    The number in the centre counts down from the time limit.
+                -->
+                <div class="q-timer-wrap">
+                    <svg class="timer-ring" viewBox="0 0 44 44">
+                        <!-- Background ring (grey) -->
+                        <circle class="ring-bg"   cx="22" cy="22" r="18"/>
+                        <!-- Foreground ring (coloured, shrinks over time) -->
+                        <circle class="ring-fill" id="ring-fill" cx="22" cy="22" r="18"/>
+                    </svg>
+                    <!-- Countdown number displayed on top of the SVG -->
+                    <div class="q-timer" id="q-timer">60</div>
+                </div>
+            </div>
+
+            <!-- Question body text — rendered as HTML so \n becomes <br> -->
+            <div class="q-text" id="q-text"></div>
+
+            <!--
+                MCQ OPTION BUTTONS
+                Empty until game.js injects one button per option.
+                Only shown for MCQ questions.
+            -->
+            <div class="q-options" id="q-options"></div>
+
+            <!--
+                TEXT ANSWER INPUT
+                Shown for complete / error / scenario questions.
+                Hidden (display:none) for MCQ.
+                The SUBMIT button triggers local answer judging in game.js.
+            -->
+            <div class="q-input-wrap" id="q-input-wrap" style="display:none">
+                <textarea
+                    class="q-input"
+                    id="q-input"
+                    placeholder="Type your answer here..."
+                    rows="4">
+                </textarea>
+                <button class="q-submit-btn" id="q-submit-btn">SUBMIT</button>
+            </div>
+
+            <!--
+                RESULT BANNER
+                Shown after the player answers (or time runs out).
+                "correct-result" class → green   ✅ CORRECT!
+                "wrong-result"   class → red     ❌ WRONG!
+                "wrong-result"   class → red     ⏰ TIME'S UP!
+                Hidden until game.js sets display:block.
+            -->
+            <div class="q-result" id="q-result" style="display:none"></div>
+
+            <!--
+                MODEL ANSWER REVEAL
+                Shown below the result banner after judging.
+                For MCQ: reveals which option was correct.
+                For text types: shows the expected answer so the player can learn.
+                Hidden until game.js sets display:block.
+            -->
+            <div class="q-answer-reveal" id="q-answer-reveal" style="display:none"></div>
+
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LEVEL COMPLETE SCREEN
+         Shown when the player clears the level (3+ correct out of 5).
+         Displays score percentage, grade, and navigation buttons.
+         Hidden until game.js sets display:flex.
+    ════════════════════════════════════════════════════════════ -->
+    <div class="level-complete-overlay" id="level-complete-overlay" style="display:none">
+        <div class="level-complete-box">
+            <div class="lc-icon">🎉</div>
+            <div class="lc-title">LEVEL CLEARED!</div>
+            <!--
+                lc-sub is populated by game.js with:
+                  "You bypassed the firewall." + score card HTML
+            -->
+            <div class="lc-sub" id="lc-sub">You bypassed the firewall.</div>
+            <div class="lc-btn-row">
+                <!-- Next Level: goes to language-select for the next level -->
+                <button class="lc-btn" id="lc-next-btn">NEXT LEVEL →</button>
+                <!-- Level Select: goes back to the level grid -->
+                <button class="lc-btn lc-btn-sec"
+                        onclick="location.href='level-select.html'">
+                    LEVEL SELECT
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         GAME OVER SCREEN
+         Shown when the player fails (less than 3 correct or lives run out).
+         Retry reloads the page; Level Select goes back to the grid.
+         Hidden until game.js sets display:flex.
+    ════════════════════════════════════════════════════════════ -->
+    <div class="level-complete-overlay" id="game-over-overlay" style="display:none">
+        <div class="level-complete-box">
+            <div class="lc-icon">💀</div>
+            <div class="lc-title" style="color:#ff4444">SESSION TERMINATED</div>
+            <!--
+                lc-sub is populated by game.js with score card HTML
+            -->
+            <div class="lc-sub">You failed to provide correct clearance.</div>
+            <div class="lc-btn-row">
+                <button class="lc-btn"
+                        onclick="location.reload()">
+                    RETRY LEVEL
+                </button>
+                <button class="lc-btn lc-btn-sec"
+                        onclick="location.href='level-select.html'">
+                    LEVEL SELECT
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         AUDIO ELEMENTS
+         Preloaded here so game.js can access them by ID instantly.
+         bg-music loops throughout the level.
+         SFX play on specific game events.
+    ════════════════════════════════════════════════════════════ -->
+    <audio id="bg-music"    src="../audios/Background-Music/game-sound.mp3" loop></audio>
+    <audio id="sfx-hit"     src="../audios/metal.mp3"></audio>      <!-- door collision -->
+    <audio id="sfx-correct" src="../audios/wow.mp3"></audio>        <!-- correct answer -->
+    <audio id="sfx-wrong"   src="../audios/downer_noise.mp3"></audio><!-- wrong answer  -->
+    <audio id="sfx-gameover"src="../audios/yagami.mp3"></audio>     <!-- level failed   -->
+    <audio id="sfx-win"     src="../audios/reverb.mp3"></audio>     <!-- level cleared  -->
+
+    <!--
+        MAIN GAME SCRIPT
+        type="module" enables ES6 imports (levels.js, questions.js).
+        All game logic lives in game.js — this is the only script on this page.
+    -->
+    <script type="module" src="../Scripts/game.js"></script>
+
+    <script>
+        // ── HUD entrance animation — triggered after DOM is ready ──────────────
+        // Reveal only the HUD; the arena starts immediately for gameplay.
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.game-hud').classList.add('page-enter');
+        });
+
+        // ── bfcache restore — re-trigger HUD entrance animation ───────────────
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) {
+                const hud = document.querySelector('.game-hud');
+                hud.classList.remove('page-enter');
+                void hud.offsetWidth;   // force reflow to restart animation
+                hud.classList.add('page-enter');
+            }
+        });
+    </script>
+
+</body>
+</html>

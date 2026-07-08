@@ -1,0 +1,2354 @@
+{
+  "Python": [
+    [
+      {
+        "type": "mcq",
+        "question": "What is the output of print(type([]))?",
+        "options": [
+          "<class 'list'>",
+          "<class 'array'>",
+          "<class 'tuple'>",
+          "<class 'dict'>"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\ndef greet(name)\n    print(\"Hello\", name)",
+        "answer": "Missing colon after function definition: def greet(name):"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the code to reverse a string:\n\ns = \"hello\"\nresult = s[___]",
+        "answer": "::-1"
+      },
+      {
+        "type": "mcq",
+        "question": "Which of the following is a valid Python comment?",
+        "options": [
+          "// comment",
+          "/* comment */",
+          "# comment",
+          "-- comment"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nprint \"Hello World\"",
+        "answer": "In Python 3 print is a function: use print(\"Hello World\")"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "Which keyword defines a function in Python?",
+        "options": [
+          "func",
+          "def",
+          "function",
+          "define"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nfor i in range(5)\n    print(i)",
+        "answer": "Missing colon after range(5)"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the list comprehension:\n\nevens = [x for x in range(1,11) if x ___ 2 == 0]",
+        "answer": "%"
+      },
+      {
+        "type": "mcq",
+        "question": "What does the \"pass\" statement do?",
+        "options": [
+          "Ends the program",
+          "Skips the current loop iteration",
+          "Acts as a placeholder doing nothing",
+          "Raises an exception"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "complete",
+        "question": "Complete the f-string:\n\nname = \"Ali\"\nprint(f\"Hello, {___}!\")",
+        "answer": "name"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does len(\"Python\") return?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "Error"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the lambda:\n\nsquare = ___ x: x ** 2",
+        "answer": "lambda"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nnums = [1, 2, 3]\nnums.append(4, 5)",
+        "answer": "append() takes only one argument; use extend([4,5]) to add multiple elements"
+      },
+      {
+        "type": "scenario",
+        "question": "You have scores = [45,78,90,55,88]. Write Python code to:\n1. Print only scores above 70\n2. Count how many passed\n3. Print the average of passing scores",
+        "answer": "scores=[45,78,90,55,88]\npassing=[s for s in scores if s>70]\nprint(passing)\nprint(len(passing))\nprint(sum(passing)/len(passing))"
+      },
+      {
+        "type": "mcq",
+        "question": "What is the output of bool(\"\") in Python?",
+        "options": [
+          "True",
+          "False",
+          "None",
+          "Error"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is the result of 10 // 3?",
+        "options": [
+          "3.33",
+          "3",
+          "4",
+          "1"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nmy_dict = {1:\"one\", 2:\"two\"}\nprint(my_dict[3])",
+        "answer": "KeyError: key 3 does not exist in the dictionary"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the try-except block:\n\ntry:\n    x = int(\"abc\")\n___ ValueError:\n    print(\"Not a number\")",
+        "answer": "except"
+      },
+      {
+        "type": "mcq",
+        "question": "Which method removes and returns the last item of a list?",
+        "options": [
+          "remove()",
+          "delete()",
+          "pop()",
+          "discard()"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nif True\n    print(\"yes\")",
+        "answer": "Missing colon after the if condition: if True:"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "Which of these is NOT a built-in Python data type?",
+        "options": [
+          "tuple",
+          "list",
+          "array",
+          "dict"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nclass Dog:\n    def __init__(self, name):\n        self.name = name\n\nd = Dog()\nprint(d.name)",
+        "answer": "Missing required argument \"name\": should be Dog(\"Rex\")"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the dictionary comprehension:\n\nsquares = {x: x___ for x in range(5)}",
+        "answer": "**2"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a Python class \"BankAccount\" with:\n- __init__ setting balance=0\n- deposit(amount) method\n- withdraw(amount) method (only if funds are sufficient)",
+        "answer": "class BankAccount:\n    def __init__(self):\n        self.balance=0\n    def deposit(self,amount):\n        self.balance+=amount\n    def withdraw(self,amount):\n        if amount<=self.balance:\n            self.balance-=amount"
+      },
+      {
+        "type": "mcq",
+        "question": "What does the \"in\" operator check?",
+        "options": [
+          "Performs division",
+          "Checks membership in a sequence",
+          "Assigns a value",
+          "Creates a loop"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does the \"global\" keyword do?",
+        "options": [
+          "Creates a new global variable",
+          "Allows modifying a global variable inside a function",
+          "Deletes a global variable",
+          "Prints global scope"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the decorator syntax:\n\n___my_decorator\ndef my_function():\n    pass",
+        "answer": "@"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nimport math\nprint(math.sqr(16))",
+        "answer": "Wrong function name: should be math.sqrt(16)"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a Python function that takes a list of words and returns a dictionary mapping each word to its length.",
+        "answer": "def word_lengths(words):\n    return {word: len(word) for word in words}"
+      },
+      {
+        "type": "mcq",
+        "question": "What is *args in a Python function?",
+        "options": [
+          "A required keyword argument",
+          "A tuple of extra positional arguments",
+          "A dict of extra keyword arguments",
+          "A global variable"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is a generator in Python?",
+        "options": [
+          "A function that returns a list",
+          "A function that yields values lazily",
+          "A class method",
+          "A module for random numbers"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the context manager:\n\n___ open(\"file.txt\", \"r\") as f:\n    content = f.read()",
+        "answer": "with"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nmy_tuple = (1, 2, 3)\nmy_tuple[0] = 10",
+        "answer": "Tuples are immutable; you cannot change their elements"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a Python generator \"read_lines(filepath)\" that opens a file and yields each line stripped of whitespace.",
+        "answer": "def read_lines(filepath):\n    with open(filepath) as f:\n        for line in f:\n            yield line.strip()"
+      },
+      {
+        "type": "mcq",
+        "question": "What does @staticmethod do?",
+        "options": [
+          "Makes a method private",
+          "Defines a method that does not receive self or cls",
+          "Caches method results",
+          "Enables method overriding"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "Which method adds an element to a set?",
+        "options": [
+          "append()",
+          "push()",
+          "add()",
+          "insert()"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "complete",
+        "question": "Complete the zip usage:\n\nnames = [\"Alice\",\"Bob\"]\nscores = [90, 85]\npairs = list(___(names, scores))",
+        "answer": "zip"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\ndef fibonacci(n):\n    if n==0: return 0\n    if n==1: return 1\n    return fibonacci(n-1) + fibonacci(n+2)",
+        "answer": "Recursive call should be fibonacci(n-2) not fibonacci(n+2)"
+      },
+      {
+        "type": "scenario",
+        "question": "Write \"merge_dicts(d1, d2)\" that merges two dicts. If a key exists in both, the value from d2 wins.",
+        "answer": "def merge_dicts(d1, d2):\n    return {**d1, **d2}"
+      },
+      {
+        "type": "mcq",
+        "question": "What is the time complexity of accessing an element in a Python dict?",
+        "options": [
+          "O(n)",
+          "O(log n)",
+          "O(1)",
+          "O(n²)"
+        ],
+        "answer": 2
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "Which module supports regular expressions?",
+        "options": [
+          "regex",
+          "re",
+          "regexp",
+          "pattern"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the async function:\n\n___ def fetch_data(url):\n    ___ asyncio.sleep(1)\n    return \"data\"",
+        "answer": "async / await"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nimport threading\ndef task(): print(\"running\")\nt = threading.Thread(target=task())\nt.start()",
+        "answer": "target=task() calls the function immediately; should be target=task without parentheses"
+      },
+      {
+        "type": "scenario",
+        "question": "Write \"validate_password(p)\" that returns True if:\n- At least 8 characters\n- Contains a digit\n- Contains an uppercase letter",
+        "answer": "import re\ndef validate_password(p):\n    return len(p)>=8 and bool(re.search(r\"\\d\",p)) and bool(re.search(r\"[A-Z]\",p))"
+      },
+      {
+        "type": "mcq",
+        "question": "What does __slots__ do in a Python class?",
+        "options": [
+          "Defines default values",
+          "Prevents arbitrary attributes and saves memory",
+          "Creates class methods",
+          "Enables pickling"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is the Global Interpreter Lock (GIL)?",
+        "options": [
+          "A security firewall",
+          "A mutex allowing only one thread to execute Python bytecode at a time",
+          "A memory allocator",
+          "A GC algorithm"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nwith open(\"file.txt\") as f:\n    data = f.read()\nprint(f.read())",
+        "answer": "File is closed after the with block; f.read() outside raises ValueError"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the dataclass import:\n\nfrom dataclasses import ___\n\n@dataclass\nclass Point:\n    x: float\n    y: float",
+        "answer": "dataclass"
+      },
+      {
+        "type": "scenario",
+        "question": "Implement an LRU Cache class with get(key) returning -1 if missing, and put(key,value). Use OrderedDict internally.",
+        "answer": "from collections import OrderedDict\nclass LRUCache:\n    def __init__(self,cap):\n        self.cap=cap; self.cache=OrderedDict()\n    def get(self,k):\n        if k not in self.cache: return -1\n        self.cache.move_to_end(k); return self.cache[k]\n    def put(self,k,v):\n        if k in self.cache: self.cache.move_to_end(k)\n        self.cache[k]=v\n        if len(self.cache)>self.cap: self.cache.popitem(last=False)"
+      },
+      {
+        "type": "mcq",
+        "question": "What does functools.partial() do?",
+        "options": [
+          "Splits a function into two",
+          "Creates a new function with some arguments pre-filled",
+          "Composes two functions",
+          "Memoizes a function"
+        ],
+        "answer": 1
+      }
+    ]
+  ],
+  "JavaScript": [
+    [
+      {
+        "type": "mcq",
+        "question": "What does typeof null return?",
+        "options": [
+          "\"null\"",
+          "\"undefined\"",
+          "\"object\"",
+          "\"string\""
+        ],
+        "answer": 2
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nconst arr = [1, 2, 3];\nconsole.log(arr.lenght);",
+        "answer": "Typo: \"lenght\" should be \"length\""
+      },
+      {
+        "type": "complete",
+        "question": "Complete the arrow function:\n\nconst double = x ___ x * 2;",
+        "answer": "=>"
+      },
+      {
+        "type": "mcq",
+        "question": "Which keyword declares a block-scoped variable?",
+        "options": [
+          "var",
+          "let",
+          "both",
+          "neither"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nconsole.log(x);\nvar x = 5;",
+        "answer": "var is hoisted so x is undefined at that point; use let to get a ReferenceError instead"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "Which method removes the last array element?",
+        "options": [
+          "shift()",
+          "pop()",
+          "splice()",
+          "slice()"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nlet x = 5;\nif (x = 10) {\n  console.log(\"ten\");\n}",
+        "answer": "Should use === for comparison not = (assignment)"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the promise chain:\n\nfetch(url)\n  .then(res => res.json())\n  .___(err => console.error(err));",
+        "answer": "catch"
+      },
+      {
+        "type": "mcq",
+        "question": "What is the output of: typeof undefined?",
+        "options": [
+          "\"null\"",
+          "\"undefined\"",
+          "\"void\"",
+          "\"object\""
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nconst obj = {};\nobj.name = \"Ali\";\nobj = {};",
+        "answer": "Cannot reassign a const variable; use let if reassignment is needed"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is the output of: console.log(0.1 + 0.2 === 0.3)?",
+        "options": [
+          "true",
+          "false",
+          "undefined",
+          "Error"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the destructuring:\n\nconst {name, ___} = user;",
+        "answer": "age"
+      },
+      {
+        "type": "scenario",
+        "question": "You have [{name:\"Ali\",age:20},{name:\"Sara\",age:17}].\nWrite JS to filter users 18+ and return an array of their names only.",
+        "answer": "const adults = users.filter(u=>u.age>=18).map(u=>u.name);"
+      },
+      {
+        "type": "mcq",
+        "question": "What does Array.isArray([]) return?",
+        "options": [
+          "false",
+          "true",
+          "\"array\"",
+          "undefined"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nconst nums = [1,2,3];\nconst doubled = nums.map(n => {\n  n * 2;\n});",
+        "answer": "Missing return statement inside map callback; should be: return n * 2"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "Which creates a deep copy of an object?",
+        "options": [
+          "Object.assign({},obj)",
+          "{...obj}",
+          "JSON.parse(JSON.stringify(obj))",
+          "obj.copy()"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nasync function getData() {\n  const data = fetch(\"api/data\");\n  console.log(data);\n}",
+        "answer": "Missing \"await\" before fetch; const data = await fetch(\"api/data\")"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the localStorage call:\n\nlocalStorage.___(\"key\", JSON.stringify(data));",
+        "answer": "setItem"
+      },
+      {
+        "type": "mcq",
+        "question": "What does ?? (nullish coalescing) do?",
+        "options": [
+          "Checks for null only",
+          "Returns right side if left is null or undefined",
+          "Performs AND logic",
+          "Converts to boolean"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nPromise.all([p1,p2]).then(r=>{\n  console.log(r);\n}).error(e=>console.log(e));",
+        "answer": ".error() does not exist on Promise; use .catch() instead"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does the spread operator ... do?",
+        "options": [
+          "Creates a loop",
+          "Expands an iterable into individual elements",
+          "Declares a rest parameter only",
+          "Compresses data"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nconst obj = {name:\"Ali\"};\nObject.freeze(obj);\nobj.name = \"Sara\";\nconsole.log(obj.name);",
+        "answer": "No crash but assignment is silently ignored; frozen objects cannot be mutated"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a JS class EventEmitter with:\n- on(event, fn) to register listeners\n- emit(event, data) to call all listeners for that event",
+        "answer": "class EventEmitter{\n  constructor(){this.events={};}\n  on(e,fn){(this.events[e]=this.events[e]||[]).push(fn);}\n  emit(e,data){(this.events[e]||[]).forEach(fn=>fn(data));}\n}"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the optional chaining:\n\nconst city = user___address___city;",
+        "answer": "?."
+      },
+      {
+        "type": "mcq",
+        "question": "What is closure in JavaScript?",
+        "options": [
+          "A way to close the browser",
+          "A function that retains access to its outer scope after the outer function returns",
+          "A method to end a loop",
+          "A type of object"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does Array.prototype.reduce() return?",
+        "options": [
+          "A new array",
+          "A single accumulated value",
+          "A boolean",
+          "undefined always"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the closure counter:\n\nfunction counter(){\n  let count = 0;\n  return function(){\n    ___++;\n    return count;\n  };\n}",
+        "answer": "count"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nvar i;\nfor(i=0; i<3; i++){\n  setTimeout(()=>console.log(i), 100);\n}",
+        "answer": "var is hoisted so i will be 3 for all callbacks; use let in the for loop instead"
+      },
+      {
+        "type": "scenario",
+        "question": "Using reduce(), compute the total price from:\nconst orders=[{item:\"Book\",price:12},{item:\"Pen\",price:3},{item:\"Bag\",price:25}]",
+        "answer": "const total=orders.reduce((acc,o)=>acc+o.price, 0);"
+      },
+      {
+        "type": "mcq",
+        "question": "What does Object.keys() return?",
+        "options": [
+          "Array of values",
+          "Array of key-value pairs",
+          "Array of property names",
+          "Set of keys"
+        ],
+        "answer": 2
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is the purpose of a WeakMap?",
+        "options": [
+          "Stores string keys only",
+          "Holds weak references to object keys allowing garbage collection",
+          "Is faster than Map",
+          "Is read-only"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the async fetch:\n\nconst res = await fetch(url);\nconst json = await res.___();",
+        "answer": "json"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nclass Animal{\n  constructor(name){this.name=name;}\n}\nclass Dog extends Animal{\n  constructor(name,breed){\n    this.breed=breed;\n    super(name);\n  }\n}",
+        "answer": "super() must be called before accessing this in a subclass constructor"
+      },
+      {
+        "type": "scenario",
+        "question": "Implement debounce(fn, delay) that returns a function which delays calling fn until after delay ms since the last call.",
+        "answer": "function debounce(fn,delay){\n  let timer;\n  return function(...args){\n    clearTimeout(timer);\n    timer=setTimeout(()=>fn.apply(this,args),delay);\n  };\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What does Symbol() create?",
+        "options": [
+          "A string identifier",
+          "A unique and immutable primitive value",
+          "A number constant",
+          "An object key"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does the \"new\" keyword do?",
+        "options": [
+          "Creates a new file",
+          "Allocates memory",
+          "Creates a new object instance from a constructor",
+          "Declares a new variable"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nconst p=new Promise((resolve)=>{\n  resolve(42);\n  resolve(100);\n});\np.then(v=>console.log(v));",
+        "answer": "No crash but only the first resolve(42) counts; a Promise settles only once"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the Proxy get trap:\n\nconst proxy=new Proxy(target,{\n  ___(target, key){\n    return target[key];\n  }\n});",
+        "answer": "get"
+      },
+      {
+        "type": "scenario",
+        "question": "Implement memoize(fn) that caches results and returns cached result when called again with the same arguments.",
+        "answer": "function memoize(fn){\n  const cache=new Map();\n  return function(...args){\n    const key=JSON.stringify(args);\n    if(cache.has(key))return cache.get(key);\n    const result=fn.apply(this,args);\n    cache.set(key,result);\n    return result;\n  };\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What is event bubbling?",
+        "options": [
+          "An event that fires repeatedly",
+          "An event propagating from child to parent elements",
+          "An event fired on window only",
+          "A memory leak pattern"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does structuredClone() do?",
+        "options": [
+          "Copies only primitives",
+          "Creates a true deep clone of an object",
+          "Clones the DOM",
+          "Freezes an object"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nasync function run(){\n  const results=await Promise.all(\n    [fetchA, fetchB]\n  );\n}",
+        "answer": "fetchA and fetchB are references not calls; should be fetchA() and fetchB()"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the generator function:\n\nfunction___ idGen(){\n  let id = 0;\n  while(true) yield ___++;\n}",
+        "answer": "* / id"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a pipe() function that takes any number of functions and returns a function passing a value through each one left to right.",
+        "answer": "const pipe=(...fns)=>x=>fns.reduce((v,f)=>f(v),x);"
+      },
+      {
+        "type": "mcq",
+        "question": "What is the difference between microtasks and macrotasks?",
+        "options": [
+          "No difference",
+          "Microtasks (Promises) run before macrotasks (setTimeout) in the event loop",
+          "Macrotasks run first",
+          "They run in parallel"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does Object.freeze() do recursively?",
+        "options": [
+          "Freezes all nested objects too",
+          "Only freezes the top-level object (shallow)",
+          "Converts to immutable Map",
+          "Seals the prototype chain"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nconst arr=[1,2,3];\nfor(const i in arr){\n  console.log(arr[i]*2);\n}",
+        "answer": "for...in iterates over keys as strings and includes inherited properties; use for...of or forEach for arrays"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the tagged template:\n\nfunction highlight(strings,...vals){\n  return strings.reduce((r,s,i)=>\n    r+s+(vals[i]!==undefined?`<b>${___[i]}</b>`:\"\"),\"\");\n}",
+        "answer": "vals"
+      },
+      {
+        "type": "scenario",
+        "question": "Implement an Observable class with subscribe(fn), next(value), and complete() methods. Observers stop receiving values after complete().",
+        "answer": "class Observable{\n  constructor(){this.subs=[];}\n  subscribe(fn){this.subs.push(fn);return()=>{this.subs=this.subs.filter(s=>s!==fn);}}\n  next(v){this.subs.forEach(fn=>fn({type:\"next\",value:v}));}\n  complete(){this.subs.forEach(fn=>fn({type:\"complete\"}));this.subs=[];}\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What does queueMicrotask() do?",
+        "options": [
+          "Schedules a macrotask",
+          "Queues a function to run before any macrotasks",
+          "Runs synchronously",
+          "Cancels a pending Promise"
+        ],
+        "answer": 1
+      }
+    ]
+  ],
+  "C++": [
+    [
+      {
+        "type": "mcq",
+        "question": "Which header is needed for cout?",
+        "options": [
+          "<stdio.h>",
+          "<conio.h>",
+          "<iostream>",
+          "<string>"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n#include<iostream>\nint main(){\n  cout << \"Hello\";\n  return 0;\n}",
+        "answer": "Missing \"using namespace std;\" or should use std::cout"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the for loop:\n\nfor(int i=0; i<5; ___)\n  cout << i;",
+        "answer": "i++"
+      },
+      {
+        "type": "mcq",
+        "question": "Which is the correct way to declare a constant in C++?",
+        "options": [
+          "constant int x=5;",
+          "int const x=5;",
+          "const int x=5;",
+          "Both B and C are correct"
+        ],
+        "answer": 3
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nint arr[5]={1,2,3,4,5};\nfor(int i=0; i<=5; i++)\n  cout<<arr[i];",
+        "answer": "Off-by-one: condition should be i<5 not i<=5; arr[5] is out of bounds"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is the typical size of int on 64-bit systems?",
+        "options": [
+          "2 bytes",
+          "4 bytes",
+          "8 bytes",
+          "Depends on compiler"
+        ],
+        "answer": 3
+      },
+      {
+        "type": "complete",
+        "question": "Complete the pointer declaration:\n\nint x = 10;\nint ___ ptr = &x;",
+        "answer": "*"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nint* p = new int(5);\ndelete p;\ncout << *p;",
+        "answer": "Use after free: dereferencing a deleted pointer is undefined behavior"
+      },
+      {
+        "type": "mcq",
+        "question": "What does & mean in a function parameter?",
+        "options": [
+          "Address-of operator",
+          "Bitwise AND",
+          "Pass by reference",
+          "Pointer dereference"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "complete",
+        "question": "Complete the reference swap:\n\nvoid swap(int ___ a, int ___ b){\n  int t=a; a=b; b=t;\n}",
+        "answer": "&"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does the \"virtual\" keyword enable?",
+        "options": [
+          "Virtual memory allocation",
+          "Polymorphism via dynamic dispatch",
+          "A virtual machine",
+          "Inline expansion"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the initializer list:\n\nclass Point{\n  int x,y;\npublic:\n  Point(int a,int b) ___ x(a), y(b){}\n};",
+        "answer": ":"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nstd::vector<int> v={1,2,3};\nauto it=v.begin();\nv.push_back(4);\ncout<<*it;",
+        "answer": "Iterator invalidation: push_back may reallocate making \"it\" a dangling iterator"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a C++ class \"Stack\" using an array of 100 ints with push(int), pop(), and top() methods. Handle overflow and underflow.",
+        "answer": "class Stack{\n  int arr[100]; int top_idx=-1;\npublic:\n  void push(int v){if(top_idx<99)arr[++top_idx]=v;}\n  void pop(){if(top_idx>=0)top_idx--;}\n  int top(){return arr[top_idx];}\n};"
+      },
+      {
+        "type": "mcq",
+        "question": "What is RAII?",
+        "options": [
+          "Random Access Iterator Interface",
+          "Resource Acquisition Is Initialization",
+          "Runtime Array Index Invalidation",
+          "Recursive Allocation Interface"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "Which STL container has O(1) average insert and lookup?",
+        "options": [
+          "vector",
+          "list",
+          "unordered_map",
+          "set"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\ntemplate<typename T>\nT max(T a, T b){ return a>b?a:b; }\ncout<<max(3,\"hello\");",
+        "answer": "Type deduction conflict: both arguments must be the same type T"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the unique_ptr:\n\nauto ptr = std::___<int>(new int(42));",
+        "answer": "make_unique"
+      },
+      {
+        "type": "scenario",
+        "question": "Write C++ code using a map to count word frequency in \"the cat sat on the mat the cat\". Print each word and its count.",
+        "answer": "map<string,int> freq;\nistringstream ss(str);\nstring w;\nwhile(ss>>w)freq[w]++;\nfor(auto&p:freq)cout<<p.first<<\":\"<<p.second<<\"\\n\";"
+      },
+      {
+        "type": "mcq",
+        "question": "What is a smart pointer?",
+        "options": [
+          "A pointer that auto-increments",
+          "A wrapper that manages memory automatically",
+          "A pointer to a function",
+          "A GPU pointer"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does constexpr mean?",
+        "options": [
+          "Compile-time constant expression",
+          "Runtime constant",
+          "Exported constant",
+          "Inline function hint"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "complete",
+        "question": "Complete the lambda capture:\n\nint x=10;\nauto add=[___](int y){return x+y;};",
+        "answer": "&x"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nvoid foo(int& x){ x=10; }\nfoo(5);",
+        "answer": "Cannot bind non-const lvalue reference to rvalue literal 5; pass a variable instead"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a C++ function template \"findMax\" that takes two values of any type and returns the larger one.",
+        "answer": "template<typename T>\nT findMax(T a, T b){ return (a>b)?a:b; }"
+      },
+      {
+        "type": "mcq",
+        "question": "What is the key difference between struct and class in C++?",
+        "options": [
+          "No difference",
+          "struct members are public by default; class members are private",
+          "struct cannot have methods",
+          "class cannot use templates"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does std::move() do?",
+        "options": [
+          "Physically moves memory",
+          "Casts to rvalue reference enabling move semantics",
+          "Swaps two values",
+          "Clears a container"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the move constructor parameter:\n\nMyClass(MyClass___ other) : data(std::move(other.data)){}",
+        "answer": "&&"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nclass A{\npublic:\n  virtual void foo()=0;\n};\nA obj;",
+        "answer": "Cannot instantiate abstract class A; it has a pure virtual function"
+      },
+      {
+        "type": "scenario",
+        "question": "Implement a thread-safe singleton in C++ using std::mutex ensuring only one instance is ever created.",
+        "answer": "class Singleton{\n  static Singleton* inst;\n  static mutex mtx;\n  Singleton(){}\npublic:\n  static Singleton* get(){\n    lock_guard<mutex> lock(mtx);\n    if(!inst)inst=new Singleton();\n    return inst;\n  }\n};"
+      },
+      {
+        "type": "mcq",
+        "question": "What does \"explicit\" prevent?",
+        "options": [
+          "Function inlining",
+          "Implicit type conversions via constructors",
+          "Template instantiation",
+          "Virtual dispatch"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is a variadic template?",
+        "options": [
+          "A template with one type parameter",
+          "A template accepting any number of type parameters",
+          "A template for containers only",
+          "A deprecated feature"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nstd::unique_ptr<int> p1=std::make_unique<int>(5);\nstd::unique_ptr<int> p2=p1;",
+        "answer": "unique_ptr cannot be copied; use std::move(p1) to transfer ownership"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the fold expression:\n\ntemplate<typename... Args>\nauto sum(Args... args){ return (args ___ ...); }",
+        "answer": "+"
+      },
+      {
+        "type": "scenario",
+        "question": "Write C++ to read 5 integers into a vector, sort them in descending order, and print them.",
+        "answer": "vector<int> v(5);\nfor(auto& x:v)cin>>x;\nsort(v.begin(),v.end(),greater<int>());\nfor(auto x:v)cout<<x<<\" \";"
+      },
+      {
+        "type": "mcq",
+        "question": "What does std::optional<T> represent?",
+        "options": [
+          "A nullable pointer",
+          "A value that may or may not be present",
+          "An optional function parameter",
+          "A compile-time optional"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is SFINAE?",
+        "options": [
+          "A memory model",
+          "Substitution Failure Is Not An Error — enables template specialization",
+          "A threading primitive",
+          "A smart pointer type"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nstruct Base{ void foo(){} };\nstruct Child: Base{ void foo(){} };\nBase* p=new Child();\np->foo();",
+        "answer": "foo is not virtual so Base::foo() is called; add virtual to Base::foo()"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the std::visit:\n\nstd::variant<int,string> v=42;\nstd::___(overloaded{...}, v);",
+        "answer": "visit"
+      },
+      {
+        "type": "scenario",
+        "question": "Implement a C++ generic Pair<T,U> class with a constructor and getFirst()/getSecond() methods.",
+        "answer": "template<typename T, typename U>\nclass Pair{\n  T first; U second;\npublic:\n  Pair(T a,U b):first(a),second(b){}\n  T getFirst(){return first;}\n  U getSecond(){return second;}\n};"
+      },
+      {
+        "type": "mcq",
+        "question": "What does std::async do?",
+        "options": [
+          "Synchronizes threads",
+          "Launches a function asynchronously returning a std::future",
+          "Locks a mutex",
+          "Creates a thread pool"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does [[nodiscard]] do?",
+        "options": [
+          "Prevents function calls",
+          "Warns when return value is discarded",
+          "Makes function constexpr",
+          "Marks function deprecated"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nstd::string_view sv;\n{\n  std::string s=\"hello\";\n  sv=s;\n}\ncout<<sv;",
+        "answer": "string_view is dangling: the string s it points to is destroyed when the block ends"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the concept:\n\ntemplate<typename T>\n___ Numeric = std::is_arithmetic_v<T>;",
+        "answer": "concept"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a C++ ThreadPool class sketch with constructor(n), enqueue(task), and destructor joining all threads.",
+        "answer": "class ThreadPool{\n  vector<thread> workers;\npublic:\n  ThreadPool(int n){\n    for(int i=0;i<n;i++)\n      workers.emplace_back([]{ /* work */ });\n  }\n  void enqueue(function<void()> f){ /* push to queue */ }\n  ~ThreadPool(){ for(auto& t:workers) t.join(); }\n};"
+      },
+      {
+        "type": "mcq",
+        "question": "What is std::span<T>?",
+        "options": [
+          "A smart pointer",
+          "A non-owning view over contiguous data",
+          "A thread-safe array",
+          "A compile-time array"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is the \"rule of five\" in C++?",
+        "options": [
+          "Use max 5 virtual functions",
+          "If you define one of destructor/copy-ctor/copy-assign/move-ctor/move-assign you should define all five",
+          "Use 5 as default array size",
+          "Functions should have max 5 parameters"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nconstexpr int fact(int n){\n  return n<=1 ? 1 : n*fact(n-1);\n}\nint arr[fact(-1)];",
+        "answer": "fact(-1) causes infinite recursion; constexpr does not catch negative input without a guard"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the coroutine:\n\nstruct Task{\n  struct promise_type{\n    Task get_return_object(){return {};}\n    std::suspend_never initial____(){return {};}\n  };\n};",
+        "answer": "suspend"
+      },
+      {
+        "type": "scenario",
+        "question": "Write compile-time Fibonacci using constexpr and verify with static_assert.",
+        "answer": "constexpr int fib(int n){\n  return n<=1?n:fib(n-1)+fib(n-2);\n}\nstatic_assert(fib(10)==55);"
+      },
+      {
+        "type": "mcq",
+        "question": "What does P0847 (deducing this) allow in C++23?",
+        "options": [
+          "Auto return type",
+          "Explicit self parameter in member functions",
+          "Constexpr if at class scope",
+          "Module-private members"
+        ],
+        "answer": 1
+      }
+    ]
+  ],
+  "Java": [
+    [
+      {
+        "type": "mcq",
+        "question": "What is the default value of an int in Java?",
+        "options": [
+          "null",
+          "undefined",
+          "0",
+          "-1"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\npublic class Main{\n  public static void main(String[] args){\n    int x;\n    System.out.println(x);\n  }\n}",
+        "answer": "Local variable x is used before initialization; Java does not default local variables"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the ArrayList:\n\nList<String> names = new ___<>();",
+        "answer": "ArrayList"
+      },
+      {
+        "type": "mcq",
+        "question": "Which modifier makes a member visible only within its class?",
+        "options": [
+          "public",
+          "protected",
+          "private",
+          "default"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nString s = null;\nSystem.out.println(s.length());",
+        "answer": "NullPointerException: calling a method on a null reference"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "Which keyword prevents a class from being subclassed?",
+        "options": [
+          "static",
+          "private",
+          "final",
+          "abstract"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "complete",
+        "question": "Complete the enhanced for loop:\n\nfor(String s ___ names){\n  System.out.println(s);\n}",
+        "answer": ":"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nList<int> numbers = new ArrayList<>();",
+        "answer": "Generics require reference types: use List<Integer> not List<int>"
+      },
+      {
+        "type": "mcq",
+        "question": "What does the \"super\" keyword do?",
+        "options": [
+          "Creates a superclass instance",
+          "Calls parent class constructor or methods",
+          "Makes a method final",
+          "Prevents override"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the lambda:\n\nRunnable r = () ___ System.out.println(\"Running\");",
+        "answer": "->"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is the difference between == and .equals() in Java?",
+        "options": [
+          "No difference",
+          "== compares references; equals() compares content",
+          "== compares content; equals() compares references",
+          "Only works with primitives"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the interface implementation:\n\npublic class Dog ___ Animal{\n  public void speak(){System.out.println(\"Woof\");}\n}",
+        "answer": "implements"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\ntry{\n  int[] arr=new int[5];\n  arr[10]=1;\n}catch(NullPointerException e){\n  System.out.println(\"Error\");\n}",
+        "answer": "Wrong exception: arr[10] throws ArrayIndexOutOfBoundsException not NullPointerException"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a Java method isPalindrome(String s) returning true if the string reads the same forwards and backwards, ignoring case and spaces.",
+        "answer": "boolean isPalindrome(String s){\n  s=s.replaceAll(\"\\\\s\",\"\").toLowerCase();\n  return s.equals(new StringBuilder(s).reverse().toString());\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What is autoboxing in Java?",
+        "options": [
+          "Automatic memory allocation",
+          "Automatic conversion between primitives and wrapper classes",
+          "Automatic type casting",
+          "Auto-importing packages"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does \"synchronized\" do?",
+        "options": [
+          "Makes code faster",
+          "Ensures only one thread executes a block at a time",
+          "Imports synchronized libraries",
+          "Makes a method static"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the stream forEach:\n\nlist.stream()\n  .filter(x -> x > 10)\n  .___(System.out::println);",
+        "answer": "forEach"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\ninterface Flyable{\n  default void fly(){System.out.println(\"Flying\");}\n  abstract void fly();\n}",
+        "answer": "Duplicate method: cannot have both default and abstract fly() in same interface"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a Java class implementing Comparable for a \"Student\" comparing by GPA highest first.",
+        "answer": "class Student implements Comparable<Student>{\n  double gpa;\n  Student(double g){this.gpa=g;}\n  public int compareTo(Student o){\n    return Double.compare(o.gpa,this.gpa);\n  }\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What is a functional interface?",
+        "options": [
+          "Interface with only static methods",
+          "Interface with exactly one abstract method",
+          "Interface that extends Function",
+          "Interface with no methods"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does \"volatile\" do in Java?",
+        "options": [
+          "Makes a variable constant",
+          "Ensures visibility of changes across threads",
+          "Prevents serialization",
+          "Forces GC"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the Optional:\n\nOptional<String> opt = Optional.of(\"hello\");\nString val = opt.___(\"default\");",
+        "answer": "orElse"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nString result = switch(day){\n  case \"MON\" -> \"Monday\"\n  case \"TUE\" -> \"Tuesday\";\n};",
+        "answer": "Missing semicolon after \"Monday\" in the first case expression"
+      },
+      {
+        "type": "scenario",
+        "question": "Using Java Streams, find the sum of squares of all even numbers in list [1,2,3,4,5,6].",
+        "answer": "int sum=list.stream()\n  .filter(n->n%2==0)\n  .mapToInt(n->n*n)\n  .sum();"
+      },
+      {
+        "type": "mcq",
+        "question": "What is the difference between HashMap and LinkedHashMap?",
+        "options": [
+          "No difference",
+          "LinkedHashMap maintains insertion order; HashMap does not",
+          "HashMap is slower",
+          "LinkedHashMap is thread-safe"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does \"transient\" do?",
+        "options": [
+          "Marks field to skip during serialization",
+          "Makes field thread-safe",
+          "Prevents garbage collection",
+          "Marks as deprecated"
+        ],
+        "answer": 0
+      },
+      {
+        "type": "complete",
+        "question": "Complete the record:\n\npublic ___ Point(int x, int y){}",
+        "answer": "record"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nclass Outer{\n  int x=10;\n  static class Inner{\n    void show(){System.out.println(x);}\n  }\n}",
+        "answer": "Static nested class cannot access non-static field x of the outer class"
+      },
+      {
+        "type": "scenario",
+        "question": "Implement a Java generic method \"swap\" that swaps two elements at given indices in any List<T>.",
+        "answer": "static <T> void swap(List<T> list,int i,int j){\n  T temp=list.get(i);\n  list.set(i,list.get(j));\n  list.set(j,temp);\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What is the purpose of CompletableFuture?",
+        "options": [
+          "Synchronous task execution",
+          "Asynchronous computation with chaining and combining",
+          "A thread pool wrapper",
+          "A blocking queue"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is the difference between HashMap and ConcurrentHashMap?",
+        "options": [
+          "No difference",
+          "ConcurrentHashMap is thread-safe; HashMap is not",
+          "HashMap is always faster",
+          "ConcurrentHashMap disallows null keys"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the CompletableFuture chain:\n\nCompletableFuture.supplyAsync(()->fetchData())\n  .thenApply(data->process(data))\n  .___(result->save(result));",
+        "answer": "thenAccept"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nList<String> list=new ArrayList<>(Arrays.asList(\"a\",\"b\"));\nfor(String s:list){\n  if(s.equals(\"a\"))list.remove(s);\n}",
+        "answer": "ConcurrentModificationException: cannot modify list while iterating; use removeIf() instead"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a Java Observer pattern: Subject class with addObserver(Observer) and notifyObservers(String event). Observer is an interface with update(String).",
+        "answer": "interface Observer{void update(String e);}\nclass Subject{\n  List<Observer> obs=new ArrayList<>();\n  void addObserver(Observer o){obs.add(o);}\n  void notifyObservers(String e){obs.forEach(o->o.update(e));}\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What does Stream.collect(Collectors.groupingBy()) do?",
+        "options": [
+          "Filters elements",
+          "Groups elements by a classifier into a Map",
+          "Sorts elements",
+          "Reduces to a single value"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is a sealed class?",
+        "options": [
+          "Cannot be instantiated",
+          "Restricts which classes can extend it",
+          "A thread-safe class",
+          "An abstract class"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n@FunctionalInterface\ninterface MyFunc{\n  void doA();\n  void doB();\n}",
+        "answer": "@FunctionalInterface requires exactly one abstract method; this has two"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the pattern matching:\n\nif(obj ___ String s){\n  System.out.println(s.toUpperCase());\n}",
+        "answer": "instanceof"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a Java method using Streams to group List<Employee> by Department returning Map<String,List<Employee>>.",
+        "answer": "Map<String,List<Employee>> grouped=employees\n  .stream()\n  .collect(Collectors.groupingBy(Employee::getDepartment));"
+      },
+      {
+        "type": "mcq",
+        "question": "What is a virtual thread (Project Loom)?",
+        "options": [
+          "A GPU thread",
+          "A lightweight JVM-managed thread enabling high concurrency",
+          "A daemon thread",
+          "A cached thread pool"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does the diamond problem refer to in Java interfaces?",
+        "options": [
+          "A memory leak",
+          "Ambiguity when two interfaces provide default methods with same signature",
+          "A deadlock pattern",
+          "A NullPointer scenario"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nvar list=List.of(1,2,3);\nlist.add(4);",
+        "answer": "List.of() is immutable; add() throws UnsupportedOperationException"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the method reference:\n\nlist.forEach(System.out___println);",
+        "answer": "::"
+      },
+      {
+        "type": "scenario",
+        "question": "Implement a Java generic Stack<T> with push(T), pop(), peek(), isEmpty() using a LinkedList internally.",
+        "answer": "class Stack<T>{\n  LinkedList<T> list=new LinkedList<>();\n  public void push(T v){list.addFirst(v);}\n  public T pop(){return list.removeFirst();}\n  public T peek(){return list.getFirst();}\n  public boolean isEmpty(){return list.isEmpty();}\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What is the purpose of @FunctionalInterface?",
+        "options": [
+          "Marks for serialization",
+          "Enforces exactly one abstract method",
+          "Enables default method",
+          "Makes interface thread-safe"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does JVM JIT compilation do?",
+        "options": [
+          "Compiles to native at install time",
+          "Compiles hot bytecode to native machine code at runtime",
+          "Interprets bytecode line by line",
+          "Handles garbage collection"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nExecutorService es=Executors.newFixedThreadPool(4);\nes.submit(()->doWork());\n// program ends here",
+        "answer": "ExecutorService not shut down; call es.shutdown() to allow JVM to exit"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the switch expression default:\n\nint result = switch(op){\n  case \"add\" -> a+b;\n  case \"sub\" -> a-b;\n  ___ -> throw new IllegalArgumentException(op);\n};",
+        "answer": "default"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a Java async pipeline: fetch user, transform, save, handle errors with exceptionally().",
+        "answer": "CompletableFuture.supplyAsync(()->fetchUser(id))\n  .thenApply(u->transform(u))\n  .thenAccept(d->save(d))\n  .exceptionally(e->{ log(e); return null; });"
+      },
+      {
+        "type": "mcq",
+        "question": "What is escape analysis in the JVM?",
+        "options": [
+          "A security scan",
+          "An optimization allocating objects on the stack when they do not escape the method",
+          "A GC phase",
+          "A class loading optimization"
+        ],
+        "answer": 1
+      }
+    ]
+  ],
+  "C#": [
+    [
+      {
+        "type": "mcq",
+        "question": "What namespace contains the Console class?",
+        "options": [
+          "System.IO",
+          "System",
+          "System.Console",
+          "Microsoft.Console"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nstring s = null;\nConsole.WriteLine(s.Length);",
+        "answer": "NullReferenceException: accessing Length on a null string"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the auto-property:\n\npublic string Name { get; ___ }",
+        "answer": "set;"
+      },
+      {
+        "type": "mcq",
+        "question": "What is the difference between == and .Equals() for reference types?",
+        "options": [
+          "No difference",
+          "== compares references; Equals compares values",
+          "Equals only works on strings",
+          "== only works on primitives"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nList<int> nums=new List<int>();\nnums.Add(\"hello\");",
+        "answer": "Type mismatch: List<int> only accepts integers not strings"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "Difference between ref and out in C#?",
+        "options": [
+          "No difference",
+          "ref requires initialization before passing; out does not",
+          "out requires init; ref does not",
+          "ref is only for value types"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the LINQ filter:\n\nvar evens = numbers.Where(n => n ___ 2 == 0);",
+        "answer": "%"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nusing(var conn=new SqlConnection(cs))\nconn.Open();\nconn.ExecuteQuery(\"SELECT 1\");",
+        "answer": "Only conn.Open() is inside the using block; ExecuteQuery runs after dispose; wrap both in braces"
+      },
+      {
+        "type": "mcq",
+        "question": "What does ?? (null-coalescing) do?",
+        "options": [
+          "Checks null only",
+          "Returns right side if left is null or undefined",
+          "Throws if null",
+          "Converts null to false"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the null-coalescing:\n\nstring name = user.Name ___ \"Anonymous\";",
+        "answer": "??"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does \"async\" mark?",
+        "options": [
+          "Multithreaded method",
+          "Method that can use await for async operations",
+          "Background thread method",
+          "Auto-creates a Task"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the pattern matching:\n\nif(obj is string ___ s)\n  Console.WriteLine(s.ToUpper());",
+        "answer": "str"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nasync Task DoWork(){\n  Task.Delay(1000);\n  Console.WriteLine(\"Done\");\n}",
+        "answer": "Missing await before Task.Delay; without await the delay is not waited"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a C# generic Repository<T> with private List<T>, Add(T), Remove(T), and GetAll() returning IEnumerable<T>.",
+        "answer": "class Repository<T>{\n  List<T> items=new List<T>();\n  public void Add(T item)=>items.Add(item);\n  public void Remove(T item)=>items.Remove(item);\n  public IEnumerable<T> GetAll()=>items;\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What is IDisposable used for?",
+        "options": [
+          "Marks class as serializable",
+          "Releasing unmanaged resources",
+          "Makes class immutable",
+          "Marks as singleton"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does \"sealed\" do on a class?",
+        "options": [
+          "Cannot be instantiated",
+          "Cannot be inherited",
+          "Thread-safe",
+          "Static"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the event:\n\npublic ___ EventHandler<DataEventArgs> DataReceived;",
+        "answer": "event"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nstatic int counter=0;\nTask.Run(()=>counter++);\nTask.Run(()=>counter++);",
+        "answer": "Race condition: counter++ is not atomic; use Interlocked.Increment(ref counter)"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a C# extension method ToTitleCase(this string s) that capitalizes the first letter of each word.",
+        "answer": "public static string ToTitleCase(this string s){\n  return string.Join(\" \",s.Split(\" \").Select(w=>char.ToUpper(w[0])+w.Substring(1)));\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What is a delegate in C#?",
+        "options": [
+          "A design pattern",
+          "A type-safe function pointer",
+          "An interface with one method",
+          "Base class for events"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does \"yield return\" do?",
+        "options": [
+          "Exits method immediately",
+          "Lazily produces elements for an iterator",
+          "Throws StopIteration",
+          "Caches return value"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nvar list=new List<int>{1,2,3};\nforeach(var item in list)\n  list.Remove(item);",
+        "answer": "InvalidOperationException: cannot modify collection while iterating; use RemoveAll() or collect items first"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the record:\n\npublic ___ Person(string Name, int Age);",
+        "answer": "record"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a C# LINQ query grouping List<Employee> by Department returning Dictionary<string,List<Employee>>.",
+        "answer": "Dictionary<string,List<Employee>> grouped=employees\n  .GroupBy(e=>e.Department)\n  .ToDictionary(g=>g.Key,g=>g.ToList());"
+      },
+      {
+        "type": "mcq",
+        "question": "What is covariance in C# generics?",
+        "options": [
+          "Makes generic invariant",
+          "Allows more derived type (out keyword)",
+          "Allows less derived type (in keyword)",
+          "Automatic conversion"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "Difference between Task and Thread?",
+        "options": [
+          "No difference",
+          "Task is higher-level, uses thread pool, supports async; Thread is lower-level",
+          "Thread supports async; Task does not",
+          "Task always creates a new OS thread"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the stackalloc Span:\n\nSpan<int> span = stackalloc int[___];",
+        "answer": "10"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\npublic async Task<int> GetValue(){\n  return await Task.Run(()=>42);\n}\nvar v=GetValue();\nConsole.WriteLine(v);",
+        "answer": "GetValue() returns Task<int>; missing await: var v = await GetValue()"
+      },
+      {
+        "type": "scenario",
+        "question": "Implement a C# generic Stack<T> with Push(T), Pop(), Peek(), and IsEmpty() using LinkedList<T>.",
+        "answer": "class Stack<T>{\n  LinkedList<T> list=new LinkedList<T>();\n  public void Push(T v)=>list.AddFirst(v);\n  public T Pop(){var v=list.First.Value;list.RemoveFirst();return v;}\n  public T Peek()=>list.First.Value;\n  public bool IsEmpty()=>list.Count==0;\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What does Span<T> offer over arrays?",
+        "options": [
+          "Larger capacity",
+          "Heap-free slicing of contiguous memory",
+          "Automatic resizing",
+          "Thread-safe access"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is IAsyncEnumerable<T> for?",
+        "options": [
+          "Synchronous enumeration",
+          "Asynchronous streaming of values using await foreach",
+          "A thread-safe list",
+          "An observable sequence"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\npublic int Divide(int a,int b)=>a/b;\nConsole.WriteLine(Divide(5,0));",
+        "answer": "DivideByZeroException: no zero check; add if(b==0) throw new ArgumentException()"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the switch expression:\n\nstring result = shape ___{\n  Circle c => $\"r={c.Radius}\",\n  _ => \"Unknown\"\n};",
+        "answer": "switch"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a C# IAsyncEnumerable<int> that yields 1 to n with 100ms delay, and consume it with await foreach.",
+        "answer": "async IAsyncEnumerable<int> Generate(int n){\n  for(int i=1;i<=n;i++){\n    await Task.Delay(100);\n    yield return i;\n  }\n}\nawait foreach(var v in Generate(5))\n  Console.WriteLine(v);"
+      },
+      {
+        "type": "mcq",
+        "question": "What does the \"init\" accessor do?",
+        "options": [
+          "Same as set",
+          "Allows setting only during initialization",
+          "Makes property constant",
+          "Creates a backing field"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is source generation in C#?",
+        "options": [
+          "Runtime code generation",
+          "Compile-time code generation using Roslyn analyzers",
+          "A reflection API",
+          "A T4 template system"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nvar opts=new JsonSerializerOptions();\nopts.PropertyNamingPolicy=JsonNamingPolicy.CamelCase;\nvar json=JsonSerializer.Serialize(obj,opts);\nopts.PropertyNamingPolicy=JsonNamingPolicy.SnakeCaseLower;",
+        "answer": "JsonSerializerOptions is immutable after first use; modifying after serialize throws InvalidOperationException"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the primary constructor:\n\nclass Person(string ___, int Age){\n  public string FullName => Name;\n}",
+        "answer": "Name"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a C# minimal API that returns a list of Todo strings on GET /todos.",
+        "answer": "var app=WebApplication.Create();\nvar todos=new List<string>{\"Buy milk\",\"Read book\"};\napp.MapGet(\"/todos\",()=>todos);\napp.Run();"
+      },
+      {
+        "type": "mcq",
+        "question": "Discriminated unions in C# are approximated by?",
+        "options": [
+          "abstract class with sealed subclasses",
+          "enum flags",
+          "delegate chains",
+          "interface with generics"
+        ],
+        "answer": 0
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does the \"required\" modifier do on a property?",
+        "options": [
+          "Makes it read-only",
+          "Forces initialization in object initializer or constructor",
+          "Validates the value",
+          "Makes it abstract"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nReadOnlySpan<char> span=\"hello\".AsSpan();\nawait Task.Delay(100);\nConsole.WriteLine(span[0]);",
+        "answer": "Ref struct Span cannot be used across await points; use Memory<char> instead"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the collection expression spread:\n\nint[] all=[1,2,3,___other];",
+        "answer": ".."
+      },
+      {
+        "type": "scenario",
+        "question": "Implement a C# Result<T> struct holding either a value or an error string, with IsSuccess property and implicit conversions from T and string.",
+        "answer": "struct Result<T>{\n  public T Value{get;}\n  public string Error{get;}\n  public bool IsSuccess=>Error==null;\n  public static implicit operator Result<T>(T v)=>new Result<T>{Value=v};\n  public static implicit operator Result<T>(string e)=>new Result<T>{Error=e};\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What are \"interceptors\" in C#?",
+        "options": [
+          "AOP via attributes",
+          "Compile-time method call replacement via source generators",
+          "Runtime method hooking",
+          "A Roslyn analyzer type"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does \"unsafe\" allow?",
+        "options": [
+          "Disables all type checks",
+          "Enables pointer arithmetic and direct memory manipulation",
+          "Allows private member access",
+          "Removes null checks"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\nfixed(byte* p=&arr[0]){\n  // use p\n}\nConsole.WriteLine(*p);",
+        "answer": "Pointer p is out of scope outside the fixed block; cannot dereference it there"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the attribute for native AOT:\n\n[___]\npublic static void Main(){}",
+        "answer": "UnmanagedCallersOnly"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a high-performance C# method using Span<byte> and BinaryPrimitives to read a little-endian int32 from a byte array without allocation.",
+        "answer": "using System.Buffers.Binary;\nint Read(byte[] data){\n  var span=new Span<byte>(data,0,4);\n  return BinaryPrimitives.ReadInt32LittleEndian(span);\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What does \"allows ref struct\" generic constraint do in C#13?",
+        "options": [
+          "Prevents boxing",
+          "Allows ref struct types as generic type arguments",
+          "Makes generics stack-only",
+          "A debugging annotation"
+        ],
+        "answer": 1
+      }
+    ]
+  ],
+  "HTML/CSS": [
+    [
+      {
+        "type": "mcq",
+        "question": "Which tag links an external CSS file?",
+        "options": [
+          "<style>",
+          "<script>",
+          "<link>",
+          "<css>"
+        ],
+        "answer": 2
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n<img src=\"photo.jpg\">",
+        "answer": "Missing alt attribute for accessibility: <img src=\"photo.jpg\" alt=\"description\">"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the flex centering:\n\n.container{\n  display:flex;\n  justify-content:___;\n  align-items:center;\n}",
+        "answer": "center"
+      },
+      {
+        "type": "mcq",
+        "question": "What does <!DOCTYPE html> do?",
+        "options": [
+          "Defines the HTML version",
+          "Tells browser to use HTML5 standards mode",
+          "Links a stylesheet",
+          "Creates a document title"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n<p>Hello\n</div>",
+        "answer": "Mismatched tags: opened <p> but closed </div>; should be </p> then </div>"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does z-index control?",
+        "options": [
+          "Zoom level",
+          "Stacking order of elements",
+          "Font size scale",
+          "Opacity"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the media query breakpoint:\n\n@media(max-width:___px){\n  body{font-size:14px;}\n}",
+        "answer": "768"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n.btn{\n  display:inline;\n  width:200px;\n  height:50px;\n}",
+        "answer": "Inline elements ignore width and height; use display:inline-block or display:block"
+      },
+      {
+        "type": "mcq",
+        "question": "CSS Box Model order from inside to outside?",
+        "options": [
+          "margin>border>padding>content",
+          "content>padding>border>margin",
+          "padding>content>margin>border",
+          "content>border>padding>margin"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the CSS Grid columns:\n\n.grid{\n  display:grid;\n  grid-template-columns:repeat(3,___fr);\n}",
+        "answer": "1"
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does position:sticky do?",
+        "options": [
+          "Fixed always",
+          "Switches between relative and fixed when scrolling past a threshold",
+          "Removes from document flow",
+          "Sticks to the bottom"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the CSS custom property prefix:\n\n:root{\n  ___primary:#ff6b6b;\n}",
+        "answer": "--"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n<form>\n  <input type=\"text\" placeholder=\"Name\">\n  <button>Submit</button>\n</form>",
+        "answer": "Input is missing the name attribute; form data may not submit correctly without it"
+      },
+      {
+        "type": "scenario",
+        "question": "Write HTML and CSS for a card with: top image, title, description, \"Read More\" button, shadow and rounded corners.",
+        "answer": "<div class=\"card\"><img src=\"img.jpg\" alt=\"Card\"><h3>Title</h3><p>Desc</p><button>Read More</button></div>\n.card{border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.15);overflow:hidden;max-width:300px;}"
+      },
+      {
+        "type": "mcq",
+        "question": "Which property creates smooth state transitions?",
+        "options": [
+          "animation",
+          "transform",
+          "transition",
+          "keyframes"
+        ],
+        "answer": 2
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "Difference between display:none and visibility:hidden?",
+        "options": [
+          "No difference",
+          "display:none removes from flow; visibility:hidden keeps space",
+          "visibility:hidden removes from flow",
+          "Both keep space"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the CSS clip-path circle:\n\n.avatar{\n  clip-path:___(50% at 50% 50%);\n}",
+        "answer": "circle"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n<table>\n  <tr><td>Name</td><td>Age</td></tr>\n  <tr><td>Ali</td><td>20</td>\n</table>",
+        "answer": "Second <tr> is missing closing </tr> tag and second <td> is missing </td>"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a CSS dark mode toggle: custom properties in :root for light mode, override in [data-theme=\"dark\"] for background and text.",
+        "answer": ":root{--bg:#fff;--text:#000;}\n[data-theme=\"dark\"]{--bg:#1a1a1a;--text:#fff;}\nbody{background:var(--bg);color:var(--text);}"
+      },
+      {
+        "type": "mcq",
+        "question": "What does will-change:transform do?",
+        "options": [
+          "Prevents transform",
+          "Hints browser for GPU compositing",
+          "Locks transform value",
+          "Disables transitions"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is CSS specificity?",
+        "options": [
+          "How fast CSS loads",
+          "Weight system deciding which rule applies when multiple match",
+          "Number of CSS files",
+          "Cascade order"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the bounce animation:\n\n@keyframes bounce{\n  0%,100%{transform:translateY(0);}\n  50%{transform:___(−20px);}\n}",
+        "answer": "translateY"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n.parent{display:flex;}\n.child{\n  flex-grow:1;\n  width:200px;\n}",
+        "answer": "width conflicts with flex-grow on a flex child; use flex-basis instead"
+      },
+      {
+        "type": "scenario",
+        "question": "Create a CSS-only hamburger that animates into an X when a checkbox is toggled (no JS). Show HTML structure and key CSS.",
+        "answer": "<input type=\"checkbox\" id=\"t\"><label for=\"t\"><div></div><div></div><div></div></label>\n#t:checked~label div:nth-child(1){transform:rotate(45deg);}\n#t:checked~label div:nth-child(2){opacity:0;}\n#t:checked~label div:nth-child(3){transform:rotate(-45deg);}"
+      },
+      {
+        "type": "mcq",
+        "question": "What is the cascade in CSS?",
+        "options": [
+          "An animation",
+          "Algorithm resolving conflicting style rules",
+          "How styles are minified",
+          "A preprocessor"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does the aspect-ratio property do?",
+        "options": [
+          "Sets image resolution",
+          "Maintains width-to-height ratio of an element",
+          "Controls zoom",
+          "Sets viewport size"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the 16:9 aspect ratio:\n\n.video{\n  aspect-ratio:___ / 9;\n}",
+        "answer": "16"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n.card{\n  display:grid;\n  grid-template-columns:1fr 1fr;\n}\n.card:nth-child(2){\n  grid-column:span 3;\n}",
+        "answer": "Grid only has 2 columns; span 3 overflows; should be span 2"
+      },
+      {
+        "type": "scenario",
+        "question": "Build a CSS token system: define color, spacing, and font tokens in :root and show a Button component consuming them.",
+        "answer": ":root{\n  --color-primary:#6366f1;\n  --space-md:16px;\n  --font-label:600 14px/1 system-ui;\n}\n.btn{\n  background:var(--color-primary);\n  padding:var(--space-md);\n  font:var(--font-label);\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What does @layer do?",
+        "options": [
+          "Imports a stylesheet",
+          "Creates a cascade layer for explicit specificity ordering",
+          "Defines a keyframe",
+          "Scopes CSS to a component"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is subgrid?",
+        "options": [
+          "Independent nested grid",
+          "Nested grid that aligns with parent grid tracks",
+          "A deprecated feature",
+          "A polyfill name"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "complete",
+        "question": "Complete the container query breakpoint:\n\n@container(min-width:___px){\n  .card{flex-direction:row;}\n}",
+        "answer": "400"
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n:root{--spacing:16;}\n.box{padding:var(--spacing)px;}",
+        "answer": "Cannot concatenate CSS variables and units like that; define --spacing:16px or use calc(var(--spacing)*1px)"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a full CSS blog layout: fixed header, main+sidebar using Grid (sidebar 250px), footer, and mobile collapse via media query.",
+        "answer": "header{position:fixed;top:0;width:100%;}\n.layout{display:grid;grid-template-columns:1fr 250px;gap:24px;margin-top:60px;}\n@media(max-width:768px){.layout{grid-template-columns:1fr;}}"
+      },
+      {
+        "type": "mcq",
+        "question": "What does color-mix() do?",
+        "options": [
+          "Blends background images",
+          "Mixes two colors in a given colorspace",
+          "Creates a gradient",
+          "Inverts a color"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What is @scope?",
+        "options": [
+          "Scopes animations",
+          "Limits style rules to a specific DOM subtree",
+          "Imports scoped variables",
+          "Defines shadow DOM styles"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n.box{\n  transition:all 0.3s;\n  will-change:all;\n}",
+        "answer": "will-change:all wastes GPU resources; specify only the properties that will animate"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the logical property:\n\n.text{\n  margin-inline-___:auto;\n}",
+        "answer": "start"
+      },
+      {
+        "type": "scenario",
+        "question": "Write CSS for a scroll-driven fade-in using @keyframes and animation-timeline:view().",
+        "answer": ".section{\n  animation:fadeIn linear;\n  animation-timeline:view();\n  animation-range:entry 0% entry 30%;\n}\n@keyframes fadeIn{\n  from{opacity:0;transform:translateY(20px);}\n  to{opacity:1;transform:none;}\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What does accent-color style?",
+        "options": [
+          "Text highlight",
+          "Browser UI form elements like checkboxes",
+          "Link color",
+          "Scrollbar color"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "Difference between em and rem?",
+        "options": [
+          "No difference",
+          "em is relative to parent font-size; rem is relative to root font-size",
+          "rem is relative to viewport",
+          "em is absolute"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n.grid{\n  display:grid;\n  grid-template-columns:auto auto auto;\n}\n.item{grid-column:1/-1; grid-row:1/-1;}",
+        "answer": "grid-row:1/-1 does not span all implicit rows; -1 only works on explicit grid rows"
+      },
+      {
+        "type": "complete",
+        "question": "Complete CSS nesting:\n\n.card{\n  color:white;\n  ___:hover{\n    background:gray;\n  }\n}",
+        "answer": "&"
+      },
+      {
+        "type": "scenario",
+        "question": "Write a responsive heading using clamp() that scales from 24px at 320px viewport to 48px at 1200px.",
+        "answer": "h1{\n  font-size:clamp(24px, 2.5vw + 16px, 48px);\n}"
+      },
+      {
+        "type": "mcq",
+        "question": "What is the paint worklet in CSS Houdini?",
+        "options": [
+          "A canvas API",
+          "A JS class registered with CSS.paintWorklet drawing custom backgrounds",
+          "A WebGL shader",
+          "A service worker"
+        ],
+        "answer": 1
+      }
+    ],
+    [
+      {
+        "type": "mcq",
+        "question": "What does @starting-style do?",
+        "options": [
+          "Resets all styles",
+          "Defines initial styles for entry transitions before first render",
+          "Sets initial variable values",
+          "Scopes to shadow DOM"
+        ],
+        "answer": 1
+      },
+      {
+        "type": "error",
+        "question": "Find the error:\n\n@layer base,components;\n@layer base{\n  .btn{color:blue !important;}\n}\n@layer components{\n  .btn{color:red;}\n}",
+        "answer": "!important in lower-priority layer (base) wins over normal declaration in higher layer; remove !important"
+      },
+      {
+        "type": "complete",
+        "question": "Complete the anchor positioning prefix:\n\n.tooltip{\n  position-anchor:___my-anchor;\n}",
+        "answer": "--"
+      },
+      {
+        "type": "scenario",
+        "question": "Write CSS using @property for a typed --hue number, then animate it 0→360 for a smooth hue rotation.",
+        "answer": "@property --hue{\n  syntax:\"<number>\";\n  inherits:false;\n  initial-value:0;\n}\n.box{\n  background:hsl(var(--hue),80%,50%);\n  animation:spin 3s linear infinite;\n}\n@keyframes spin{to{--hue:360;}}"
+      },
+      {
+        "type": "mcq",
+        "question": "What does @layer give over specificity?",
+        "options": [
+          "Replaces specificity entirely",
+          "Explicit control of style precedence regardless of selector specificity",
+          "Scopes styles to components",
+          "Only for design tokens"
+        ],
+        "answer": 1
+      }
+    ]
+  ]
+}

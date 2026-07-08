@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark-Quiz | Select Level</title>
+
+    <!--
+        STYLESHEETS:
+        - style.css  → global navbar and shared styles
+        - levels.css → level card grid, lock styling, shake animation,
+                       language card grid, and the reset button
+        NOTE: animation.css is intentionally NOT loaded here — the
+        green scanning line only appears on the home/disclaimer screen.
+    -->
+    <link rel="stylesheet" href="../Styles/style.css">
+    <link rel="stylesheet" href="../Styles/levels.css">
+</head>
+<body>
+
+    <!-- Top nav bar (shared across all pages) -->
+    <div class="horizontal-bar">
+        <p>SELECT YOUR LEVEL</p>
+        <img src="../images/music.png" alt="Music toggle" class="music" id="music-icon">
+        <p class="mute" id="mute-label">Mute the Sound</p>
+    </div>
+
+    <!-- Back button — returns to the home page -->
+    <div class="back-btn" onclick="location.href='../index.html'">&#8592; BACK</div>
+
+    <!--
+        RESET PROGRESS BUTTON
+        Clears localStorage so all levels lock again.
+        Useful when stale progress is carried over from a previous session.
+        Styled in levels.css as a small red-tinted button in the top-right corner.
+    -->
+    <button class="reset-btn" id="reset-btn" title="Clear all saved progress">
+        🔄 Reset Progress
+    </button>
+
+    <!--
+        LEVEL GRID
+        An empty container — level cards are generated and inserted by the
+        script below at runtime so we can check unlock status dynamically.
+    -->
+    <div class="level-select-wrapper">
+        <div class="level-grid" id="level-grid">
+            <!-- Cards injected by JS below -->
+        </div>
+    </div>
+
+    <!-- Audio elements — preloaded so they play instantly on click -->
+    <audio id="bg-music"   src="../audios/Background-Music/game-sound.mp3" loop></audio>
+    <audio id="locked-sfx" src="../audios/fah.mp3"></audio>   <!-- rejection sound for locked levels -->
+    <audio id="click-sfx"  src="../audios/tindeck_1.mp3"></audio> <!-- click sound for unlocked levels -->
+
+    <script type="module">
+        /**
+         * Level Select Page Script
+         *
+         * Reads progress from localStorage (via levels.js) and builds the
+         * level grid. Unlocked cards navigate to language-select.html.
+         * Locked cards shake and play a rejection sound.
+         */
+        import { isLevelUnlocked } from '../Scripts/levels.js';
+
+        // ── Audio setup ────────────────────────────────────────────────────────
+        const bgMusic   = document.getElementById('bg-music');
+        const lockedSfx = document.getElementById('locked-sfx');
+        const clickSfx  = document.getElementById('click-sfx');
+
+        // Browsers block autoplay until user interaction — start on first click
+        bgMusic.volume = 0.3;
+        document.addEventListener('click', () => { bgMusic.play().catch(() => {}); }, { once: true });
+
+        // Music mute toggle
+        const musicIcon = document.getElementById('music-icon');
+        const muteLabel = document.getElementById('mute-label');
+        let muted = false;
+        musicIcon.addEventListener('click', () => {
+            muted = !muted;
+            bgMusic.muted = muted;
+            musicIcon.style.opacity = muted ? '0.5' : '1';
+            muteLabel.innerText     = muted ? 'Unmute the Sound' : 'Mute the Sound';
+        });
+
+        // ── Build level grid ───────────────────────────────────────────────────
+        const grid        = document.getElementById('level-grid');
+        const TOTAL_LEVELS = 10;
+
+        for (let i = 1; i <= TOTAL_LEVELS; i++) {
+            const unlocked = isLevelUnlocked(i);
+            const card     = document.createElement('div');
+
+            // Unlocked cards have a green glow; locked cards have a glassy black overlay
+            card.className = 'level-card ' + (unlocked ? 'unlocked' : 'locked');
+
+            card.innerHTML = unlocked
+                ? `<div class="level-num">LVL ${i}</div>
+                   <div class="level-sub">Click to Play</div>`
+                : `<div class="lock-icon">🔒</div>
+                   <div class="level-num">LVL ${i}</div>`;
+
+            card.addEventListener('click', () => {
+                if (unlocked) {
+                    // Save chosen level in sessionStorage so language-select and
+                    // game pages know which level to load
+                    clickSfx.currentTime = 0;
+                    clickSfx.play().catch(() => {});
+                    sessionStorage.setItem('darkquiz_current_level', i);
+                    location.href = 'language-select.html';
+                } else {
+                    // Locked — play rejection sound and shake the card
+                    lockedSfx.currentTime = 0;
+                    lockedSfx.play().catch(() => {});
+                    card.classList.add('shake');
+                    setTimeout(() => card.classList.remove('shake'), 500);
+                }
+            });
+
+            grid.appendChild(card);
+        }
+
+        // ── Entrance animation — added after cards are in the DOM ──────────────
+        // Trigger here (not before the loop) so all cards exist when the class lands
+        document.querySelector('.level-select-wrapper').classList.add('page-enter');
+
+        // ── Reset progress button ──────────────────────────────────────────────
+        // Deletes saved progress from localStorage and reloads the page so all
+        // levels show as locked again (level 1 is always unlocked by default)
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            if (confirm('Reset ALL progress? This cannot be undone.')) {
+                localStorage.removeItem('darkquiz_progress');
+                localStorage.removeItem('darkquiz_language');
+                location.reload();
+            }
+        });
+
+        // ── bfcache restore — re-trigger entrance animation ───────────────────
+        // pageshow fires when the browser restores the page from bfcache
+        // (event.persisted is true). Restart the animation so it plays on back-nav.
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) {
+                const wrapper = document.querySelector('.level-select-wrapper');
+                wrapper.classList.remove('page-enter');
+                void wrapper.offsetWidth;   // force reflow to restart animation
+                wrapper.classList.add('page-enter');
+            }
+        });
+    </script>
+</body>
+</html>

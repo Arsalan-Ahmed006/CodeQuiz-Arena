@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark-Quiz | Select Language</title>
+
+    <!--
+        STYLESHEETS:
+        - style.css  → global navbar and shared styles
+        - levels.css → language card grid styles (.lang-wrapper, .lang-card, etc.)
+        NOTE: animation.css intentionally excluded — scanning line only on home page.
+    -->
+    <link rel="stylesheet" href="../Styles/style.css">
+    <link rel="stylesheet" href="../Styles/levels.css">
+</head>
+<body>
+
+    <!-- Top nav bar -->
+    <div class="horizontal-bar">
+        <p>SELECT YOUR LANGUAGE</p>
+    </div>
+
+    <!-- Back button — returns to level select without losing the chosen level number -->
+    <div class="back-btn" onclick="location.href='level-select.html'">&#8592; BACK</div>
+
+    <!--
+        LANGUAGE SELECTION AREA
+        Six language cards are injected by the script below.
+        Clicking one saves the language to localStorage and goes to game.html.
+    -->
+    <div class="lang-wrapper">
+        <div class="lang-title">Choose Your Programming Language</div>
+        <div class="lang-subtitle">Questions will be tailored to your selection</div>
+        <div class="lang-grid" id="lang-grid">
+            <!-- Language cards injected by JS below -->
+        </div>
+    </div>
+
+    <!-- Click sound for selecting a language -->
+    <audio id="click-sfx" src="../audios/tindeck_1.mp3"></audio>
+
+    <script type="module">
+        /**
+         * Language Select Page Script
+         *
+         * Builds a card for each supported language.
+         * On click: saves the language name to localStorage (so game.js can read it),
+         * then navigates to game.html.
+         *
+         * The level number was already saved to sessionStorage by level-select.html,
+         * so we don't need to touch it here.
+         */
+        import { setLanguage } from '../Scripts/levels.js';
+
+        // The six supported languages with their display icons
+        const languages = [
+            { name: 'Python',     icon: '🐍' },
+            { name: 'JavaScript', icon: '🟨' },
+            { name: 'C++',        icon: '⚙️'  },
+            { name: 'Java',       icon: '☕' },
+            { name: 'C#',         icon: '🎯' },
+            { name: 'HTML/CSS',   icon: '🌐' },
+        ];
+
+        const grid     = document.getElementById('lang-grid');
+        const clickSfx = document.getElementById('click-sfx');
+
+        languages.forEach(lang => {
+            const card = document.createElement('div');
+            card.className = 'lang-card';
+            card.innerHTML = `
+                <div class="lang-icon">${lang.icon}</div>
+                <div class="lang-name">${lang.name}</div>
+            `;
+
+            card.addEventListener('click', () => {
+                // Play click sound
+                clickSfx.currentTime = 0;
+                clickSfx.play().catch(() => {});
+
+                // Save chosen language so game.js can read it from localStorage
+                setLanguage(lang.name);
+
+                // Go to the game
+                location.href = 'game.html';
+            });
+
+            grid.appendChild(card);
+        });
+
+        // ── Entrance animation — added after cards are in the DOM ──────────────
+        // Trigger here (not before the loop) so all lang cards exist when class lands
+        document.querySelector('.lang-wrapper').classList.add('page-enter');
+
+        // ── bfcache restore — re-trigger entrance animation ───────────────────
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) {
+                const wrapper = document.querySelector('.lang-wrapper');
+                wrapper.classList.remove('page-enter');
+                void wrapper.offsetWidth;   // force reflow to restart animation
+                wrapper.classList.add('page-enter');
+            }
+        });
+    </script>
+</body>
+</html>

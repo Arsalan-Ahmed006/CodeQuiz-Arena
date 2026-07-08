@@ -1,0 +1,116 @@
+/* ============================================================
+   home.css — Home page title, buttons, and scroll-in animation
+   Responsive: scales text and layout from 320px up to 1400px+
+   ============================================================ */
+
+/* ── Page container ─────────────────────────────────────────── */
+.home-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Push content below the fixed navbar (60px) */
+    min-height: calc(100vh - 60px);
+    margin-top: 60px;
+    padding: 20px;
+    color: white;
+    font-weight: bolder;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+.home-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    width: 100%;
+    max-width: 700px;
+}
+
+/* ── "WELCOME TO" subtitle ──────────────────────────────────── */
+.to {
+    /* clamp(min, preferred, max) — scales smoothly with viewport width */
+    font-size: clamp(22px, 6vw, 44px);
+    text-shadow:
+        0 0 100px yellowgreen,
+        0 0 40px rgb(49, 97, 49);
+}
+
+/* ── "THE DARK QUIZ" main title ─────────────────────────────── */
+.the-dark {
+    font-size: clamp(36px, 10vw, 84px);
+    color: yellowgreen;
+    text-shadow: 0 0 100px rgba(255, 255, 255, 0.6);
+    line-height: 1;
+    word-break: break-word;   /* prevent overflow on very narrow screens */
+}
+
+/* ── Navigation buttons (HOME / LEVELS) ─────────────────────── */
+.btn-container {
+    display: flex;
+    flex-wrap: wrap;          /* stack vertically on narrow screens */
+    gap: 16px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.level-btn {
+    text-shadow:
+        0 0 90px yellowgreen,
+        0 0 40px rgb(49, 97, 49);
+    padding: 12px 20px;
+    font-size: clamp(14px, 3.5vw, 20px);
+    border-radius: 10px;
+    min-width: 100px;
+    text-align: center;
+    border: 2px solid white;
+    box-shadow: inset 0 0 2px yellowgreen, 0 0 2px yellowgreen;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+}
+.level-btn:hover {
+    background-color: white;
+    color: black;
+}
+
+/* ── Scroll-in animation ────────────────────────────────────── */
+/* Elements start invisible and slightly offset downward */
+.to, .level-btn, .the-dark {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+/* Adding .page-enter to #home triggers all child animations.   */
+/* Keyframe (page-reveal) lives in style.css for shared use.    */
+.page-enter .to,
+.page-enter .the-dark,
+.page-enter .level-btn,
+.page-enter .btn-container {
+    animation: page-reveal 0.8s ease-out forwards;
+    animation-delay: 0.3s;
+}
+
+/* ── Mobile (≤480px) ────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .home-container {
+        margin-top: 60px;
+        padding: 16px;
+    }
+    .level-btn {
+        min-width: 90px;
+        padding: 10px 16px;
+    }
+}
+
+/* ── Landscape phone ────────────────────────────────────────── */
+/* Tighten vertical gaps so title + buttons fit without scrolling */
+@media (max-height: 500px) and (orientation: landscape) {
+    .home-container { margin-top: 44px; padding: 10px 16px; }
+    .home-page      { gap: 6px; }
+    .the-dark       { font-size: clamp(28px, 7vw, 48px); line-height: 1; }
+    .to             { font-size: clamp(16px, 4vw, 28px); }
+    .btn-container  { margin-top: 4px; gap: 10px; }
+    .level-btn      { padding: 8px 14px; font-size: clamp(12px, 3vw, 16px); }
+}

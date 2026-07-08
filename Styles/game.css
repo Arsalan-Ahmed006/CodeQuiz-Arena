@@ -1,0 +1,632 @@
+/* ============================================================
+   game.css — All styles for the game screen (game.html)
+   Covers: body, HUD, arena, door, player, question modal,
+           timer ring, result banners, score display, end screens
+   Responsive: mobile (≤480px), tablet (≤768px), desktop
+   ============================================================ */
+
+/* ── Body ───────────────────────────────────────────────────── */
+body {
+    overflow: hidden;    /* no scrollbars — game fills the whole screen */
+    background-color: rgb(32, 24, 24);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    /* Prevent text resizing on mobile rotation */
+    -webkit-text-size-adjust: 100%;
+}
+
+/* ── HUD (Heads-Up Display) ─────────────────────────────────── */
+/*
+   Fixed bar directly below the navbar (top: 60px).
+   Shows: level number, language, question progress (Q: 0/5), lives.
+   On mobile it shrinks font and wraps hearts onto two rows if needed.
+*/
+.game-hud {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-wrap: wrap;              /* wraps to second row on tiny screens */
+    justify-content: space-around;
+    align-items: center;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(154,205,50,0.2);
+    padding: 6px 10px;
+    z-index: 400;
+    color: white;
+    font-size: clamp(10px, 2.8vw, 14px);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    gap: 4px;
+    min-height: 36px;
+}
+.hud-item {
+    white-space: nowrap;
+    padding: 2px 4px;
+}
+.hud-item span {
+    color: yellowgreen;
+    margin-left: 3px;
+}
+
+/* ── Game Arena ─────────────────────────────────────────────── */
+/*
+   Fills all space below the navbar + HUD.
+   The HUD height varies: ~36px on mobile, ~38px on desktop.
+   Using CSS variable for the combined top offset.
+*/
+.game-arena {
+    position: fixed;
+    top: 98px;      /* 60px navbar + ~38px HUD */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(ellipse at center, rgba(154,205,50,0.04) 0%, transparent 70%),
+        rgb(18, 14, 14);
+    overflow: hidden;
+    cursor: default;
+    touch-action: pan-x;   /* allow horizontal swipe on mobile */
+}
+
+/* Subtle green grid lines — decorative background */
+.game-arena::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(154,205,50,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(154,205,50,0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+}
+
+/* ── Door line (centre vertical line) ──────────────────────── */
+/*
+   Positioned exactly at the horizontal centre of the arena by game.js.
+   When the player box touches this, a question is triggered.
+*/
+.center-line {
+    position: absolute;
+    top: 0;
+    width: clamp(4px, 1vw, 6px);   /* slightly thinner on mobile */
+    height: 100%;
+    background: linear-gradient(to bottom,
+        transparent 0%,
+        rgba(154,205,50,0.15) 10%,
+        yellowgreen 50%,
+        rgba(154,205,50,0.15) 90%,
+        transparent 100%
+    );
+    box-shadow: 0 0 18px rgba(154,205,50,0.6), 0 0 60px rgba(154,205,50,0.2);
+    animation: door-pulse 2s ease-in-out infinite;
+    z-index: 2;
+}
+@keyframes door-pulse {
+    0%, 100% { box-shadow: 0 0 18px rgba(154,205,50,0.6), 0 0 60px rgba(154,205,50,0.2); }
+    50%       { box-shadow: 0 0 30px rgba(154,205,50,1),   0 0 90px rgba(154,205,50,0.4); }
+}
+
+.door-label {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: yellowgreen;
+    font-size: clamp(8px, 2vw, 11px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    text-shadow: 0 0 8px yellowgreen;
+}
+
+/* ── Player box ─────────────────────────────────────────────── */
+/*
+   Moved left/right by game.js via player.style.left.
+   Size is viewport-relative so it feels the same on any screen.
+*/
+.player-box {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    /* Scales from 32px on small phones to 48px on desktop */
+    width:  clamp(32px, 6vw, 48px);
+    height: clamp(32px, 6vw, 48px);
+    z-index: 3;
+    filter: drop-shadow(0 0 10px rgba(154,205,50,0.8));
+}
+.player-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #7fff00 0%, #4a9900 100%);
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.3);
+    box-shadow:
+        inset 0 0 10px rgba(255,255,255,0.15),
+        0 0 20px rgba(154,205,50,0.5);
+    animation: player-idle 1.5s ease-in-out infinite alternate;
+}
+@keyframes player-idle {
+    0%   { transform: scale(1)    rotate(0deg); }
+    100% { transform: scale(1.04) rotate(2deg); }
+}
+
+/* ── Arena hint text ────────────────────────────────────────── */
+.arena-hint {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: clamp(11px, 2.5vw, 13px);
+    text-align: center;
+    pointer-events: none;
+    /* Allow wrapping on narrow screens (removed nowrap) */
+    white-space: normal;
+    width: 90%;
+    z-index: 5;
+    line-height: 1.5;
+}
+.arena-hint kbd {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 11px;
+    color: yellowgreen;
+}
+.arena-hint .hl {
+    color: yellowgreen;
+    font-weight: bold;
+}
+
+/* ── Question overlay (dark backdrop) ──────────────────────── */
+.question-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 900;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    padding: 12px;    /* breathing room on mobile */
+}
+.question-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ── Question modal card ────────────────────────────────────── */
+.question-modal {
+    background: rgba(10,10,10,0.96);
+    border: 1px solid rgba(154,205,50,0.4);
+    border-radius: 16px;
+    /* 95vw on mobile, max 680px on desktop */
+    width: min(680px, 95vw);
+    /* Scrollable if content overflows on short screens */
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: clamp(16px, 4vw, 28px) clamp(14px, 4vw, 32px);
+    box-shadow:
+        0 0 60px rgba(154,205,50,0.2),
+        0 30px 80px rgba(0,0,0,0.7);
+    animation: modal-in 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+@keyframes modal-in {
+    from { transform: scale(0.88) translateY(20px); opacity: 0; }
+    to   { transform: scale(1)    translateY(0);    opacity: 1; }
+}
+
+/* ── Question modal header row ──────────────────────────────── */
+/* Type badge left, timer ring right */
+.q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Coloured pill badge: MCQ / COMPLETE CODE / FIND THE ERROR / SCENARIO */
+.q-type-badge {
+    background: #4ade80;
+    color: #000;
+    font-size: clamp(9px, 2vw, 11px);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* ── Circular countdown timer ───────────────────────────────── */
+.q-timer-wrap {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.timer-ring {
+    position: absolute;
+    inset: 0;
+    width: 44px;
+    height: 44px;
+    transform: rotate(-90deg);  /* start ring from the top */
+}
+.ring-bg {
+    fill: none;
+    stroke: rgba(255,255,255,0.08);
+    stroke-width: 3;
+}
+.ring-fill {
+    fill: none;
+    stroke: #4ade80;
+    stroke-width: 3;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear, stroke 0.5s;
+}
+.q-timer {
+    position: relative;
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    z-index: 1;
+}
+
+/* ── Question body text ─────────────────────────────────────── */
+.q-text {
+    color: rgba(255,255,255,0.9);
+    font-size: clamp(13px, 3vw, 16px);
+    line-height: 1.7;
+    margin-bottom: 18px;
+    font-family: Arial, sans-serif;
+    white-space: pre-wrap;   /* preserves code indentation */
+    word-break: break-word;  /* prevents overflow on narrow screens */
+}
+
+/* ── MCQ option buttons ─────────────────────────────────────── */
+.q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.q-option-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    color: white;
+    font-size: clamp(13px, 3vw, 15px);
+    padding: clamp(10px, 2.5vw, 14px) clamp(12px, 3vw, 18px);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    font-family: Arial, sans-serif;
+    /* Large enough touch target on mobile */
+    min-height: 44px;
+}
+.q-option-btn:hover:not(:disabled) {
+    background: rgba(154,205,50,0.12);
+    border-color: rgba(154,205,50,0.5);
+    transform: translateX(4px);
+}
+.q-option-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+.q-option-btn.correct { background: rgba(74,222,128,0.2);  border-color: #4ade80; color: #4ade80; }
+.q-option-btn.wrong   { background: rgba(248,113,113,0.2); border-color: #f87171; color: #f87171; }
+.q-option-btn:disabled { cursor: not-allowed; }
+
+/* ── Text answer input ──────────────────────────────────────── */
+.q-input-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.q-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(154,205,50,0.3);
+    border-radius: 10px;
+    color: white;
+    font-size: clamp(12px, 3vw, 14px);
+    padding: clamp(10px, 2.5vw, 14px);
+    resize: vertical;
+    font-family: 'Courier New', monospace;
+    outline: none;
+    transition: border-color 0.2s;
+    min-height: 80px;
+    /* Remove default iOS textarea styling */
+    -webkit-appearance: none;
+}
+.q-input:focus { border-color: yellowgreen; }
+
+.q-submit-btn {
+    background: linear-gradient(135deg, #4a9900, #7fff00);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    font-size: clamp(13px, 3.5vw, 15px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: clamp(12px, 3vw, 14px);
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    min-height: 48px;   /* good touch target */
+}
+.q-submit-btn:hover:not(:disabled) { opacity: 0.85; transform: scale(0.98); }
+.q-submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Result banner ──────────────────────────────────────────── */
+.q-result {
+    margin-top: 14px;
+    padding: clamp(10px, 2.5vw, 14px) clamp(12px, 3vw, 18px);
+    border-radius: 10px;
+    font-size: clamp(12px, 3vw, 15px);
+    font-weight: bold;
+    text-align: center;
+    animation: fade-in 0.3s ease;
+    word-break: break-word;
+}
+.correct-result { background: rgba(74,222,128,0.15);  border: 1px solid #4ade80; color: #4ade80; }
+.wrong-result   { background: rgba(248,113,113,0.15); border: 1px solid #f87171; color: #f87171; }
+
+/* ── Model answer reveal box ────────────────────────────────── */
+.q-answer-reveal {
+    margin-top: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: clamp(10px, 2.5vw, 14px);
+    color: rgba(255,255,255,0.7);
+    font-size: clamp(12px, 2.8vw, 14px);
+    line-height: 1.6;
+}
+.q-answer-reveal code {
+    display: block;
+    margin-top: 8px;
+    color: yellowgreen;
+    font-family: 'Courier New', monospace;
+    font-size: clamp(11px, 2.5vw, 13px);
+    white-space: pre-wrap;
+    word-break: break-all;   /* long code lines wrap on mobile */
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+/* ── Level complete / Game over full-screen overlay ─────────── */
+.level-complete-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fade-in 0.4s ease;
+    padding: 16px;
+}
+.level-complete-box {
+    background: rgba(10,10,10,0.97);
+    border: 1px solid rgba(154,205,50,0.4);
+    border-radius: 20px;
+    padding: clamp(28px, 6vw, 50px) clamp(20px, 6vw, 48px);
+    text-align: center;
+    box-shadow: 0 0 80px rgba(154,205,50,0.2);
+    animation: modal-in 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    width: min(500px, 95vw);
+}
+.lc-icon  {
+    font-size: clamp(40px, 10vw, 64px);
+    margin-bottom: 10px;
+    display: block;
+}
+.lc-title {
+    color: yellowgreen;
+    font-size: clamp(20px, 6vw, 34px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+.lc-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: clamp(12px, 3vw, 15px);
+    margin: 10px 0 24px;
+    line-height: 1.6;
+}
+.lc-btn-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.lc-btn {
+    background: linear-gradient(135deg, #4a9900, #7fff00);
+    border: none;
+    border-radius: 12px;
+    color: #000;
+    font-size: clamp(13px, 3.5vw, 16px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: clamp(12px, 3vw, 16px) clamp(18px, 4vw, 28px);
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    min-width: 120px;
+    min-height: 48px;
+}
+.lc-btn:hover  { opacity: 0.85; transform: scale(0.97); }
+.lc-btn-sec {
+    background: transparent;
+    border: 1px solid rgba(154,205,50,0.5);
+    color: yellowgreen;
+}
+
+/* ── Score display (inside level complete / game over) ──────── */
+.score-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    padding: clamp(14px, 3vw, 18px) clamp(16px, 4vw, 24px);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(154,205,50,0.2);
+    border-radius: 14px;
+}
+.score-pct {
+    font-size: clamp(36px, 10vw, 52px);
+    font-weight: 900;
+    color: yellowgreen;
+    text-shadow: 0 0 20px rgba(154,205,50,0.5);
+    line-height: 1;
+}
+.score-grade {
+    font-size: clamp(14px, 4vw, 18px);
+    font-weight: 700;
+    color: white;
+    letter-spacing: 1px;
+}
+.score-detail {
+    font-size: clamp(11px, 2.5vw, 13px);
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+}
+
+/* ── Shared animations ──────────────────────────────────────── */
+@keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ── Mobile adjustments (≤480px) ───────────────────────────── */
+@media (max-width: 480px) {
+    /* Arena starts a bit lower because HUD may wrap onto 2 rows */
+    .game-arena { top: 110px; }
+
+    /* Modal is nearly full-screen on phones */
+    .question-modal { border-radius: 12px; }
+
+    /* Hide keyboard hints on mobile — player uses touch anyway */
+    .arena-hint kbd { display: none; }
+
+    /* Stack HUD items in two rows of two */
+    .game-hud {
+        justify-content: space-evenly;
+        padding: 4px 8px;
+    }
+    .hud-item {
+        flex: 1 1 45%;
+        text-align: center;
+    }
+
+    /* Ensure level-complete box doesn't overflow */
+    .level-complete-box { padding: 24px 16px; }
+}
+
+/* ── Tablet adjustments (481px–768px) ──────────────────────── */
+@media (min-width: 481px) and (max-width: 768px) {
+    .game-arena { top: 102px; }
+    .q-option-btn { min-height: 48px; }
+}
+
+/* ── Landscape phone (short viewport) ──────────────────────── */
+@media (max-height: 500px) {
+    /* Reduce vertical spacing in the modal so it fits */
+    .question-modal   { max-height: 80vh; }
+    .q-header         { margin-bottom: 8px; }
+    .q-text           { margin-bottom: 10px; }
+    .lc-icon          { font-size: 28px; margin-bottom: 4px; }
+    .level-complete-box { padding: 16px; }
+}
+
+/* ── Landscape phone — arena fix ───────────────────────────── */
+/*
+   On a rotated phone (e.g. iPhone SE landscape ~667×375px) the navbar
+   + HUD eat most of the vertical space, leaving almost no arena.
+   Fix: collapse the HUD to a single compact row, shrink the navbar,
+   and pull the arena top up so the play area is actually usable.
+*/
+@media (max-height: 500px) and (orientation: landscape) {
+    /* Collapse navbar height */
+    .horizontal-bar {
+        height: 36px;
+        font-size: clamp(11px, 2.5vw, 14px);
+    }
+    .music {
+        height: 22px;
+        width: 22px;
+        top: 50%;
+    }
+
+    /* Force HUD into one tight row — no wrapping */
+    .game-hud {
+        top: 36px;          /* sit directly under the collapsed navbar */
+        flex-wrap: nowrap;
+        min-height: 26px;
+        padding: 2px 8px;
+        font-size: 10px;
+        gap: 6px;
+    }
+    .hud-item {
+        flex: none;
+        white-space: nowrap;
+    }
+
+    /* Arena starts immediately below the collapsed navbar + HUD (~62px total) */
+    .game-arena { top: 62px; }
+
+    /* Modal: full width, scrollable, compact internal spacing */
+    .question-modal {
+        max-height: 85vh;
+        padding: 10px 14px;
+        border-radius: 10px;
+    }
+    .q-header       { margin-bottom: 6px; }
+    .q-text         { font-size: 12px; margin-bottom: 8px; }
+    .q-option-btn   { padding: 8px 10px; font-size: 12px; min-height: 36px; }
+    .q-input        { rows: 2; font-size: 12px; }
+    .q-submit-btn   { padding: 8px 14px; font-size: 12px; }
+
+    /* End screens */
+    .level-complete-box { padding: 12px 16px; }
+    .lc-icon  { font-size: 24px; margin-bottom: 2px; }
+    .lc-title { font-size: clamp(16px, 4vw, 22px); }
+}
+
+/* ── Very narrow phones (≤359px portrait) ───────────────────── */
+/*
+   Devices like Galaxy A series or older budget phones at 320–359px.
+   Main risks: HUD items colliding, modal overflowing, buttons too small.
+*/
+@media (max-width: 359px) {
+    /* HUD: tighter font, let items wrap freely */
+    .game-hud     { font-size: 9px; padding: 3px 6px; gap: 2px; }
+    .hud-item     { flex: 1 1 45%; text-align: center; }
+
+    /* Arena: account for potentially taller HUD when it wraps */
+    .game-arena   { top: 118px; }
+
+    /* Modal: full width with minimal side padding */
+    .question-modal {
+        width: 98vw;
+        padding: 12px 10px;
+        border-radius: 10px;
+    }
+    .q-text       { font-size: clamp(12px, 3.5vw, 14px); }
+    .q-option-btn { font-size: 12px; padding: 10px 8px; }
+    .q-submit-btn { font-size: 12px; padding: 10px; }
+
+    /* End screens: prevent text overflow */
+    .lc-title  { font-size: clamp(16px, 5vw, 22px); }
+    .lc-btn    { font-size: 12px; padding: 10px 14px; min-width: 90px; }
+    .level-complete-box { padding: 20px 12px; }
+}
